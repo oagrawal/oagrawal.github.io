@@ -1,7 +1,7 @@
 ---
 layout: page
 # title: Photography
-permalink: /extra/photography
+permalink: /photography
 hidden: true
 
 ---
