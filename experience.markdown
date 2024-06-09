@@ -5,9 +5,11 @@ permalink: /experience/
 ---
 
 
-**STEM Internship**  
-Federal Aviation Administration | Office of Senior Technical Experts Program  
-*June 2023 – April 2024*
+**Student Trainee**  
+Federal Aviation Administration <br>
+Office of Senior Technical Experts <br>
+<!-- Aviation Safety, Aircraft Certification Service, AIR-20 <br> -->
+*June 2023 – August 2024* <br>
 - Engineered data visualization tools and machine learning algorithms using `Python, TensorFlow, Keras, Pandas,
 NumPy, SciKit-Learn, and Plotly` in AWS environment to visualize GPS spoofing/interference patterns
 - Improved cybersecurity of national GPS infrastructure by creating solutions on par with government contractors’
@@ -22,6 +24,8 @@ UT Computer Science Department
 *August 2023 – April 2024*
 - Selected as one of 12 students department-wide to be a Teaching Assistant for C S 311: Discrete Math
 - Ran discussion sessions and study sessions, graded homework, quizzes, and exams 
+
+<div style="margin-top: 40px;"></div>
 
 **Percussion Instructor**   
 Coppell High School Drumline

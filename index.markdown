@@ -11,8 +11,9 @@ layout: home
 
 <center>
 
-Hey! 👋 My name is Om Agrawal,
-and I am studying CS at UT Austin. Feel free to reach out!
+Hey👋 I'm Om <br><br>
+I'm a junior studying CS at UT Austin, passionate about machine learning, algorithms, and entrepreneurship. 
+Feel free to reach out!
 
 </center>
 
@@ -20,10 +21,10 @@ and I am studying CS at UT Austin. Feel free to reach out!
 
   
 **Skills**  
-- Languages: `Java, Python, C, C++, JavaScript, HTML, CSS, ARM`
-- Frameworks: `React.js, Node.js, Angular.js, Flutter, Firebase, Bootstrap, Jekyll`
-- Libraries: `TensorFlow, Keras, NumPy, Pandas, SciKit-Learn, OpenCV`
-- Tools: `Git, Linux, UNIX, AWS`
+- Languages: `Python, Java, C, C++, JavaScript, HTML, CSS, ARM`
+- Frameworks: `Flask, ArcGIS API, Streamlit, Flutter, Firebase, React.js, Node.js, Angular.js, Bootstrap, Jekyll`
+- ML Stack: `Langchain, Pinecone, ChromaDB, OpenAI, Pandas, NumPy, SciKit-Learn, TensorFlow, Keras, OpenCV`
+- Tools: `Git, Linux, UNIX, AWS S3`
 
 
 - Certifications: 
