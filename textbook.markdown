@@ -2,6 +2,8 @@
 layout: page
 title: Textbook
 permalink: /textbook/
+hidden: true
+
 ---
 <div style="display: flex; flex-direction: column; align-items: center; text-align: center; margin-bottom: 20px;">
   <img src="..\..\images\textbook.jpeg" alt="Om's Physics Textbook" style="max-width: 70%; border-radius: 1%;">

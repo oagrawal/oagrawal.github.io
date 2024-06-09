@@ -2,7 +2,11 @@
 layout: page
 title: Projects
 permalink: /projects/
+
 ---
+
+[**Bhagavad-GPT**](https://github.com/oagrawal/Bhagavad-GPT): Created a conversational agent using Retrieval-Augmented Generation centered on the ”Bhagavad Gita, As It Is”, storing Gita embeddings in a Pinecone Vector Database. Developed a Full-Stack application with this agent using a Flask backend.
+`Environment: Langchain, Hugging Face, OpenAI, Flask, Pinecone, Bootstrap`
 
 **GymShot**: Engineered a full-stack social media site centered around a community of “GymShots”, optimized for iOS, Android, and Web platforms. Developed a Backend-as-a-Service (BaaS) architecture with Firebase, implementing secure authentication, real-time database storage, and seamless cloud integration to ensure data privacy and personalized user experiences.
 `Environment: Flutter, Firebase, Dart`
