@@ -2,7 +2,6 @@
 layout: page
 title: Projects
 permalink: /projects/
-
 ---
 
 [**Bhagavad-GPT**](https://github.com/oagrawal/Bhagavad-GPT): Created a conversational agent using Retrieval-Augmented Generation centered on the ”Bhagavad Gita, As It Is”, storing Gita embeddings in a Pinecone Vector Database. Developed a Full-Stack application with this agent using a Flask backend.
