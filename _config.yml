@@ -34,6 +34,11 @@ theme: minima
 plugins:
   - jekyll-feed
 
+header_pages:
+  - experience.markdown
+  - projects.markdown
+  - about_me.markdown
+
 
 # Exclude from processing.
 # The following items will not be processed, by default.

@@ -2,7 +2,7 @@
 layout: page
 title: Textbook
 permalink: /textbook/
-hidden: true
+# hidden: true
 
 ---
 <div style="display: flex; flex-direction: column; align-items: center; text-align: center; margin-bottom: 20px;">
