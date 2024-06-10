@@ -10,20 +10,20 @@ Federal Aviation Administration <br>
 Office of Senior Technical Experts <br>
 <!-- Aviation Safety, Aircraft Certification Service, AIR-20 <br> -->
 *June 2023 – August 2024* <br>
-- Engineered data visualization tools and machine learning algorithms using `Python, TensorFlow, Keras, Pandas,
-NumPy, SciKit-Learn, and Plotly` in AWS environment to visualize GPS spoofing/interference patterns
-- Improved cybersecurity of national GPS infrastructure by creating solutions on par with government contractors’
-solutions
-- Expanded GNSS knowledge by collaborating Stanford University and Virginia Tech researchers
+- Developed a novel machine learning algorithm using position and time calculations from Authoritative FAA ADS-B
+data, Pandas, and NumPy, to detect aircraft GPS location ”jumps”
+- Engineered a full-stack application that displays geographic flight track data with detected jumps, using our novel algorithm, ArcGIS, and Streamlit, to create an in-house Analytics Platform for the Defense Innovation Unit
 - Worked directly under the FAA’s Chief Scientific Technical Advisor for Satellite Navigation Systems
+- collaborated with Stanford University and Virginia Tech researchers
 
 <div style="margin-top: 40px;"></div>
 
 **Teaching Assistant** for Discrete Mathematics  
 UT Computer Science Department  
 *August 2023 – April 2024*
-- Selected as one of 12 students department-wide to be a Teaching Assistant for C S 311: Discrete Math
-- Ran discussion sessions and study sessions, graded homework, quizzes, and exams 
+- Helped students with topics from Proposition Logic, Proof Techniques, Induction and Invariants, Graph Theory,
+Sets and Functions, Recurrences, and Asymptotic Notation
+- Ran discussion sections and study sessions; created questions; and graded homework, quizzes, and exams
 
 <div style="margin-top: 40px;"></div>
 
