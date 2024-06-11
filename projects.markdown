@@ -9,6 +9,26 @@ permalink: /projects/
 
 <div style="margin-top: 30px;"></div>
 
+[**Assessify**](https://github.com/oagrawal/Assessify): 
+Developed a multi-agent AI system to create and review exams based on provided material, enhancing the accuracy and relevance of exam questions. Built an application to specify the number of questions, difficulty level, and focus of the output for the AI agent system, resulting in a more tailored and efficient exam creation process
+`Environment: LangChain, OpenAI, Streamlit, AWS S3`
+
+<div style="margin-top: 30px;"></div>
+
+[**PhotoConnect**](https://devpost.com/software/photo-connect): 
+Developed a social media application centered around photos, utilizing facial recognition for automatic photo sharing with all visible individuals. Implemented cloud storage for photos, ensuring easy access and sharing for users.
+`Environment: Javascript, React Native, Typescript, Firebase, Python, Deepface`
+
+<div style="margin-top: 30px;"></div>
+
+
+[**EyeNavigate**](https://devpost.com/software/eyenavigate): 
+Enhanced web accessibility with a Chrome Extension that allows users to control scrolling with their gaze using HTML, JavaScript, and WebGazer.js. Optimized scroll amount, timing between scrolls, and scrolling smoothness to ensure readability and prevent dizziness for users.
+`Environment: HTML, JavaScript, Webgazer.js`
+
+<div style="margin-top: 30px;"></div>
+
+
 **GymShot**: Engineered a full-stack social media site centered around a community of “GymShots”, optimized for iOS, Android, and Web platforms. Developed a Backend-as-a-Service (BaaS) architecture with Firebase, implementing secure authentication, real-time database storage, and seamless cloud integration to ensure data privacy and personalized user experiences.
 `Environment: Flutter, Firebase, Dart`
 
