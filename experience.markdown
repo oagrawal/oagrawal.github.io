@@ -10,11 +10,13 @@ Federal Aviation Administration <br>
 Office of Senior Technical Experts <br>
 <!-- Aviation Safety, Aircraft Certification Service, AIR-20 <br> -->
 *June 2023 – August 2024* <br>
-- Developed a novel machine learning algorithm using position and time calculations from Authoritative FAA ADS-B
-data, Pandas, and NumPy, to detect aircraft GPS location ”jumps”
-- Engineered a full-stack application that displays geographic flight track data with detected jumps, using our novel algorithm, ArcGIS, and Streamlit, to create an in-house Analytics Platform for the Defense Innovation Unit
-- Worked directly under the FAA’s Chief Scientific Technical Advisor for Satellite Navigation Systems
-- collaborated with Stanford University and Virginia Tech researchers
+- Developed an algorithm using position and time calculations from 50 million datapoints of Authoritative FAA
+ADS-B (Automatic Dependent Surveillance - Broadcast) data, Pandas, and NumPy, to detect aircraft GPS
+location “jumps”
+- Engineered an application that displays geographic flight track data with detected jumps, using our ”Jump”
+algorithm, ArcGIS, and Streamlit, to create an in-house Analytics Platform for the Defense Innovation Unit
+- Worked directly under the FAA’s Chief Scientific Technical Advisor for Satellite Navigation Systems, and
+collaborated with Stanford University and Virginia Tech researchers
 
 <div style="margin-top: 40px;"></div>
 

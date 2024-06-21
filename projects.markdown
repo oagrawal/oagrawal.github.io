@@ -18,8 +18,8 @@ Developed a multi-agent AI system to create and review exams based on provided m
 <div style="margin-top: 30px;"></div>
 
 [**PhotoConnect**](https://devpost.com/software/photo-connect): 
-Developed a social media application centered around photos, utilizing facial recognition for automatic photo sharing with all visible individuals. Implemented cloud storage for photos, ensuring easy access and sharing for users.
-`Environment: Javascript, React Native, Typescript, Firebase, Python, Deepface`
+Engineered an AI-powered photo sharing application, utilizing facial recognition for automatic photo sharing
+with all recognized friends. Devised an algorithm that traces through the user’s friend network to automatically share uploaded photos with recognized friends’ accounts on the platform. Received cash prize from judge at Formula Hacks 2024, independently awarded`Environment: Javascript, React Native, Typescript, Firebase, Python, Deepface`
 
 <div style="margin-top: 30px;"></div>
 
@@ -30,15 +30,18 @@ Enhanced web accessibility with a Chrome Extension that allows users to control 
 
 <div style="margin-top: 30px;"></div>
 
-
-**GymShot**: Engineered a full-stack social media site centered around a community of “GymShots”, optimized for iOS, Android, and Web platforms. Developed a Backend-as-a-Service (BaaS) architecture with Firebase, implementing secure authentication, real-time database storage, and seamless cloud integration to ensure data privacy and personalized user experiences.
-`Environment: Flutter, Firebase, Dart`
-
-<div style="margin-top: 30px;"></div>
-
 **PintOS**: Strengthened support for PintOS, an OS framework for the 80x86 architecture. Optimized kernel thread scheduling with priority inheritance and aging techniques, enhancing responsiveness. Strengthened user program management with system calls and process control blocks, ensuring efficient resource allocation. Extended file system capabilities, adding support for directories, file operations, and implemented a demand-paging virtual
 memory system with eviction policies for efficient memory management.
 `Environment: Objective C, UNIX, ARM assembly, 80x86`
+
+<div style="margin-top: 30px;"></div>
+
+
+**GymShot**: Developed a full-stack social media site centered around a community of fitness enthusiasts (a.k.a.
+“GymShots”). Implemented secure authentication and real-time cloud database storage with Firebase, ensuring data
+privacy and a personalized user experience across Android, iOS, and Web platforms.
+`Environment: Flutter, Firebase, Dart`
+
 
 <div style="margin-top: 30px;"></div>
 
