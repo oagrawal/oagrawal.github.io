@@ -3,39 +3,42 @@
 # To modify the layout, see https://jekyllrb.com/docs/themes/#overriding-theme-defaults
 
 layout: home
-
 ---
 
 <div style="display: flex; flex-direction: column; align-items: center; text-align: center; margin-bottom: 20px">
-  <img src="/images/ompicsquare.jpg" alt="Om Image" style="max-width: 50%; border-radius: 50%;" class="centered-image circle-image">
+  <img src="/images/om_image.jpg" alt="Om Image" style="max-width: 40%; border-radius: 50%;" class="centered-image circle-image">
 </div>
 
 <center>
 
-Hey👋 I'm Om <br><br>
-I'm a junior studying CS at UT Austin, passionate about machine learning, algorithms, and entrepreneurship. 
-Feel free to reach out!
+Hey👋 I'm Om
 
-</center>
+<br><br>
 
-<div style="margin-top: 40px;"></div>
+I'm a junior studying CS at UT Austin, passionate about all things machine learning, low-latency algorithms, entrepreneurship, and software engineering. Feel free to reach out!
 
-  
-<!-- **Skills**  
-- Languages: `Python, C, C++, Java, JavaScript, HTML, CSS, ARM Assembly`
-- Frameworks: `React.js, Flutter, Flask, Node.js, Firebase, ArcGIS, Streamlit, Bootstrap, Jekyll`
-- ML Stack: `Langchain, OpenAI, Hugging Face, SciKit-Learn, TensorFlow, Pandas, NumPy, OpenCV`
-- Tools: `Pinecone, ChromaDB, AWS S3, Git` -->
+<br>
+<br>
 
-Languages: Python, C, C++, Java, JavaScript, HTML, CSS, ARM Assembly
+<a href="https://www.linkedin.com/in/{{ site.linkedin_username| cgi_escape | escape }}"><svg class="svg-icon"><use xlink:href="{{ '/assets/minima-social-icons.svg#linkedin' | relative_url }}"></use></svg></a>
+<a href="https://github.com/{{ site.github_username| cgi_escape | escape }}"><svg class="svg-icon"><use xlink:href="{{ '/assets/minima-social-icons.svg#github' | relative_url }}"></use></svg></a>
 
-Frameworks: React.js, Flutter, Flask, Node.js, Firebase, ArcGIS, Streamlit, Bootstrap, Jekyll
+<br>
+<br>
+<br>
+<br>
 
-ML Stack: Langchain, OpenAI, Hugging Face, SciKit-Learn, TensorFlow, Pandas, NumPy, OpenCV
+<strong style="font-size: 24px;">Skills</strong></center>
+<br>
 
-Tools: Pinecone, ChromaDB, AWS S3, Git
+{% include mycomponent.html %}
 
+<br>
+<br>
+<br>
+<br>
 
+<center><strong style="font-size: 24px;">Certifications</strong></center>
+<br>
 
-Certifications: 
-[“DeepLearning.AI TensorFlow Developer Professional Certificate” on Coursera](https://drive.google.com/file/d/1fdXHl5uYvam5Oyq3fcYQz--cadqHbL1y/view?usp=sharing), “Machine Learning with Python” on freeCodeCamp
+{% include card.html %}

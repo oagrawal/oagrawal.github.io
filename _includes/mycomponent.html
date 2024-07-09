@@ -1,0 +1,83 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skills Layout</title>
+    <style>
+        .container {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            /* height: 100vh; */
+            margin: 0;
+            text-align: center;
+        }
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+        }
+        .skill {
+            background-color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .skill:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="skills">
+            <!-- Languages -->
+            <div class="skill">Python</div>
+            <div class="skill">Go</div>
+            <div class="skill">Java</div>
+            <div class="skill">C</div>
+            <div class="skill">C++</div>
+            <div class="skill">R</div>
+            <div class="skill">JavaScript</div>
+            <div class="skill">TypeScript</div>
+            <div class="skill">Dart</div>
+            <div class="skill">HTML</div>
+            <div class="skill">CSS</div>
+            <div class="skill">Assembly</div>
+
+            <!-- Frameworks -->
+            <div class="skill">React.js</div>
+            <div class="skill">Flutter</div>
+            <div class="skill">Flask</div>
+            <div class="skill">Node.js</div>
+            <div class="skill">ArcGIS</div>
+            <div class="skill">Streamlit</div>
+            <div class="skill">Bootstrap</div>
+            <div class="skill">Jekyll</div>
+
+            <!-- ML Stack -->
+            <div class="skill">Langchain</div>
+            <div class="skill">OpenAI</div>
+            <div class="skill">Hugging Face</div>
+            <div class="skill">SciKit-Learn</div>
+            <div class="skill">TensorFlow</div>
+            <div class="skill">Pandas</div>
+            <div class="skill">NumPy</div>
+            <div class="skill">OpenCV</div>
+
+            <!-- Tools -->
+            <div class="skill">Supabase</div>
+            <div class="skill">Firebase</div>
+            <div class="skill">Pinecone</div>
+            <div class="skill">ChromaDB</div>
+            <div class="skill">AWS S3</div>
+            <div class="skill">Git</div>
+            <div class="skill">Linux</div>
+        </div>
+    </div>
+</body>
+</html>

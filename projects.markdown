@@ -4,10 +4,9 @@ title: 🚀 Projects
 permalink: /projects/
 ---
 
-[**Bhagavad-GPT**](https://github.com/oagrawal/Bhagavad-GPT): Programmed a conversational agent using Retrieval-Augmented Generation centered on the "Bhagavad Gita," enhancing user interaction and engagement.
-Created Gita embeddings via an open-source model, stored them in Pinecone, and queried the database via cosine similarity, resulting in accurate and relevant responses to user queries.
-Developed a Full-Stack application using Flask, integrating Langchain, Hugging Face, OpenAI, Pinecone, and Bootstrap to provide a seamless and efficient user experience
-`Environment: Langchain, Hugging Face, OpenAI, Flask, Pinecone, Bootstrap`
+[**Bhagavad-GPT**](https://github.com/oagrawal/Bhagavad-GPT): Implemented a customized RAG (Retrieval-Augmented Generation) model centered on the ”Bhagavad Gita,” optimizing output by referencing an authoritative knowledge base. Created ∼3,900 Gita embeddings via an open-source model, stored them in Pinecone, and performed relevancy
+searches using cosine similarity, ensuring contextually relevant responses. Developed a Full-Stack application using Flask, Bootstrap, and the AI Agent to provide a seamless user experience
+`Environment: Langchain, Hugging Face, OpenAI API, Flask, Pinecone, Bootstrap`
 
 <div style="margin-top: 30px;"></div>
 
@@ -19,7 +18,7 @@ Developed a multi-agent AI system to create and review exams based on provided m
 
 [**ShareAI**](https://github.com/oagrawal/ShareAI):
 Engineered an AI-powered photo sharing application, utilizing facial recognition for automatic photo sharing
-with all recognized friends. Devised an algorithm that traces through the user’s friend network to automatically share uploaded photos with recognized friends’ accounts on the platform. Received cash prize from judge at Formula Hacks 2024, independently awarded`Environment: Javascript, React Native, Typescript, Supabase, Python, Deepface`
+with all recognized friends. Devised an algorithm that traces through the user’s friend network to automatically share uploaded photos with recognized friends’ accounts on the platform. Received cash prize from judge at Formula Hacks 2024, independently awarded. `Environment: React Native, Typescript, Supabase, Python, DeepFace`
 
 <div style="margin-top: 30px;"></div>
 
@@ -53,9 +52,7 @@ privacy and a personalized user experience across Android, iOS, and Web platform
 
 <div style="margin-top: 30px;"></div>
 
-[**Full Stack Lip Reader**](https://github.com/oagrawal/Lip_Reader/tree/main): Developed a full-stack web application showcasing a deep convolutional neural network for visual speech recognition,
-inspired by Oxford University’s LipNet model. Model achieved over 97.5% validation accuracy, optimized CTC loss using advanced data augmentation techniques with transfer learning and learning rate schedulers, and tweaking complexity of the model with Convolutional, stacked bidirectional LSTMs, Dropout, and Time Distributed Layers.
-`Environment: Python, TensorFlow, Streamlit, Jupyter`
+[**Full Stack Lip Reader**](https://github.com/oagrawal/Lip_Reader/tree/main): Developed a full-stack application showcasing a deep convolutional neural network that can read lips. Model achieved over 97.5% validation accuracy by optimizing CTC loss using advanced data augmentation techniques, transfer learning, learning rate schedulers, and refining model complexity with Convolutional layers, stacked bidirectional LSTMs, Dropout, and Time Distributed Layers. `Environment: Python, TensorFlow, Streamlit, Jupyter`
 
 <div style="margin-top: 30px;"></div>
 
