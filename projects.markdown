@@ -4,23 +4,41 @@ title: 🚀 Projects
 permalink: /projects/
 ---
 
+<div style="display: flex; flex-direction: column; align-items: center; text-align: center; margin-bottom: 20px">
+  <img src="\images\gitagpt_demo.jpg" alt="Bhagavad-GPT" style="max-width: 80%; border-radius: 1%;">
+</div>
+
 [**Bhagavad-GPT**](https://github.com/oagrawal/Bhagavad-GPT): Implemented a customized RAG (Retrieval-Augmented Generation) model centered on the ”Bhagavad Gita,” optimizing output by referencing an authoritative knowledge base. Created ∼3,900 Gita embeddings via an open-source model, stored them in Pinecone, and performed relevancy
 searches using cosine similarity, ensuring contextually relevant responses. Developed a Full-Stack application using Flask, Bootstrap, and the AI Agent to provide a seamless user experience
 `Environment: Langchain, Hugging Face, OpenAI API, Flask, Pinecone, Bootstrap`
 
 <div style="margin-top: 30px;"></div>
 
+<div style="display: flex; flex-direction: column; align-items: center; text-align: center; margin-bottom: 20px">
+  <img src="\images\mcq_gen_demo.png" alt="Assessify" style="max-width: 80%; border-radius: 1%;">
+</div>
+
 [**Assessify**](https://github.com/oagrawal/Assessify):
 Developed a multi-agent AI system to create and review exams based on provided material, enhancing the accuracy and relevance of exam questions. Built an application to specify the number of questions, difficulty level, and focus of the output for the AI agent system, resulting in a more tailored and efficient exam creation process
 `Environment: LangChain, OpenAI, Streamlit, AWS S3`
 
-<div style="margin-top: 30px;"></div>
+<div style="margin-top: 80px;"></div>
+
+<div style="display: flex; flex-direction: column; align-items: center; text-align: center; margin-bottom: 20px">
+  <img src="\images\shareai_demo.png" alt="ShareAI" style="max-width: 80%; border-radius: 1%;">
+</div>
 
 [**ShareAI**](https://github.com/oagrawal/ShareAI):
 Engineered an AI-powered photo sharing application, utilizing facial recognition for automatic photo sharing
 with all recognized friends. Devised an algorithm that traces through the user’s friend network to automatically share uploaded photos with recognized friends’ accounts on the platform. Received cash prize from judge at Formula Hacks 2024, independently awarded. `Environment: React Native, Typescript, Supabase, Python, DeepFace`
 
-<div style="margin-top: 30px;"></div>
+<div style="margin-top: 80px;"></div>
+
+<center>
+<a href="./more"> see more projects </a>
+</center>
+
+<!-- <div style="margin-top: 30px;"></div>
 
 [**EyeNavigate**](https://devpost.com/software/eyenavigate):
 Enhanced web accessibility with a Chrome Extension that allows users to control scrolling with their gaze using HTML, JavaScript, and WebGazer.js. Optimized scroll amount, timing between scrolls, and scrolling smoothness to ensure readability and prevent dizziness for users.
@@ -83,4 +101,4 @@ privacy and a personalized user experience across Android, iOS, and Web platform
 <div style="margin-top: 30px;"></div>
 
 [**AP Physics 1 Mechanics Crash Course**](https://www.amazon.com/dp/B08GB25JTC): Authored AP Physics Textbook: Created and published Advanced Placement Physics textbook on Amazon.
-`https://www.amazon.com/dp/B08GB25JTC`
+`https://www.amazon.com/dp/B08GB25JTC` -->
