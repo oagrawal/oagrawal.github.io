@@ -1,6 +1,6 @@
 ---
 layout: page
-title: 👨🏻‍💻 About Me 
+title: 👨🏻‍💻 About Me
 permalink: /aboutme/
 ---
 
@@ -15,6 +15,6 @@ Love [drumming](.\pages\drumming), [photography](.\pages\photography), running, 
     <img src="\images\om_pic_bridge.jpg" alt="Om chilling in Austin" style="max-width: 80%; border-radius: 1%;">
   </div>
   <div style="flex: 1;">
-    <p>Love <a href="../drumming">drumming</a>, <a href="../photography">photography</a>, running, and bouldering.</p>
+    <p>Love <a href="../drumming">drumming</a>, <a href="../photography">photography</a>, running, and bouldering. Here's a blog I <a href="../blog"> run</a>.</p>
   </div>
 </div>
