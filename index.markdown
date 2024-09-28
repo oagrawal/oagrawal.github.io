@@ -27,18 +27,3 @@ I'm a junior studying CS at UT Austin, passionate about all things machine learn
 <br>
 <br>
 <br>
-
-<strong style="font-size: 24px;">Skills</strong></center>
-<br>
-
-{% include mycomponent.html %}
-
-<br>
-<br>
-<br>
-<br>
-
-<center><strong style="font-size: 24px;">Certifications</strong></center>
-<br>
-
-{% include card.html %}
