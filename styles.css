@@ -13,6 +13,11 @@ body {
     z-index: 1000; /* Ensures it stays on top of other elements */
     background-color: #ffffff; /* Keeps the background white */
     box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1); /* Adds a subtle shadow for better visibility */
+    padding: 5px 20px; /* Reduces vertical padding to make it thinner */
+    height: 50px; /* Sets a fixed height for the header */
+    display: flex; /* Enables flexbox for layout */
+    justify-content: space-between; /* Positions logo on the left and links on the right */
+    align-items: center; /* Vertically centers content */
   }
   
   
