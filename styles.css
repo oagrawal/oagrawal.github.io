@@ -1,312 +1,247 @@
 /* General Styles */
 body {
-    font-family: 'Inter', sans-serif;
-    margin: 0;
-    padding: 0;
-    background-color: #f9f9f9; /* Light gray background */
-    color: #333; /* Dark gray text */
-  }
-  
-  .header {
-    position: sticky;
-    top: 0;
-    z-index: 1000; /* Ensures it stays on top of other elements */
-    background-color: #ffffff; /* Keeps the background white */
-    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1); /* Adds a subtle shadow for better visibility */
-    padding: 5px 20px; /* Reduces vertical padding to make it thinner */
-    height: 50px; /* Sets a fixed height for the header */
-    display: flex; /* Enables flexbox for layout */
-    justify-content: space-between; /* Positions logo on the left and links on the right */
-    align-items: center; /* Vertically centers content */
-  }
-  
-  
-  .navbar {
-    display: flex;
-    justify-content: space-between; /* Separates logo and links */
-    align-items: center;
-    width: 100%; /* Ensures navbar spans full header width */
-  }
-  
-  .nav-links {
-    list-style-type: none;
-    display: flex;
-    margin-left: auto; /* Pushes links to the right */
-    gap: 20px; /* Adds spacing between links */
-  }
-  
-  .nav-links li {
-    margin: 0; /* Remove default margins */
-  }
-    
-  .logo {
-    font-weight: bold;
-    font-size: 1.5rem;
-    color: #333; /* Dark gray text for logo */
-  }
-  
-  
-  .nav-links a {
-    text-decoration: none;
-    color: #555; /* Medium gray text for links */
-  }
-  
-  .nav-links a:hover {
-    color: #000; /* Black on hover */
-  }
+  font-family: 'Inter', sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: #f9f9f9; /* Light gray background */
+  color: #333; /* Dark gray text */
+}
 
-  /* Profile Section */
+/* Header */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 1000; /* Ensures it stays on top */
+  background-color: #ffffff; /* White background */
+  box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1); /* Subtle shadow */
+  padding: 5px 20px;
+  height: 50px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+.logo {
+  font-weight: bold;
+  font-size: 1.5rem;
+  color: #333; /* Dark gray logo text */
+}
+
+.nav-links {
+  list-style-type: none;
+  display: flex;
+  margin-left: auto; /* Push links to the right */
+  gap: 20px;
+}
+
+.nav-links li {
+  margin: 0;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #555; /* Medium gray link text */
+}
+
+.nav-links a:hover {
+  color: #000; /* Black on hover */
+}
+
+
+/* Profile Section */
 .profile {
   text-align: center;
   padding: 40px;
-  min-height: 100vh; /* Makes the profile section take up the entire screen height */
-  display: flex; /* Enables flexbox for centering content */
-  flex-direction: column; /* Stacks content vertically */
-  align-items: center; /* Centers content horizontally */
+  min-height: 100vh; /* Full screen height */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   background-color: #f9f9f9; /* Light gray background */
 }
 
 .profile-pic {
   width: 300px;
   height: 300px;
-  border-radius: 50%; /* Makes the image circular */
-  border: 4px solid #ddd; /* Light gray border around the image */
-  margin-bottom: 0px;
-  margin-bottom: 20px; /* Adds space below the image to move it down */
+  border-radius: 50%; /* Circular image */
+  border: 4px solid #ddd; /* Light gray border */
+  margin-bottom: 20px;
 }
 
 .profile h1 {
   font-size: 2rem;
-  color: #333; /* Dark gray text for the heading */
+  color: #333; /* Dark gray heading text */
 }
 
 .profile p {
   max-width: 800px;
-  margin-top: -10px; /* Moves the text slightly upward */
-}
-  
-  /* Projects Section */
-  .section {
-    padding: 60px; /* Increased padding for better spacing */
-  }
-  
-  .section h2 {
-    text-align: center;
-    font-size: 2rem;
-  }
-  
-  /* Project Grid */
-  .project-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 20px;
-  }
-  
-  /* Project Card */
-  .project-card {
-    background-color: #ffffff; /* White background for cards */
-    border-radius: 8px;
-    box-shadow: rgba(0,0,0,0.1) 0px 4px 6px; /* Subtle shadow for depth */
-  }
-  
-  .project-card:hover {
-    background-color: #f0f0f0; /* Light gray background on hover */
-    transform: scale(1.03); /* Slight zoom effect */
-    box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.2); /* Enhanced shadow on hover */
-  }
-  
-  .project-img {
-    width: 100%;
-    height: auto;
-    border-bottom: 2px solid #ddd; /* Light gray border below the image */
-  }
-  
-  .project-info {
-    padding: 15px;
-  }
-  
-  .project-info h3 {
-    font-size: 1.25rem;
-    color: #333; /* Dark gray text for project titles */
-  }
-  
-  .project-info p {
-    font-size: 0.95rem;
-    color: #555; /* Medium gray text for descriptions */
-  }
-  
-  .tags {
-    margin-top: 10px;
-  }
-  
-  .tags span {
-    display: inline-block;
-    background-color: #e0e0e0; /* Light gray for tags */
-    color: #333; /* Dark gray text for tags */
-    font-size: 0.8rem;
-    padding: 5px 10px;
-    border-radius: 15px;
-    margin-right: 5px;
-  }
-  
-  /* Experience Section */
-.experience-card {
-  display: flex;
-  align-items: center;
-  background-color: #ffffff;
-  border-radius: 8px;
-  box-shadow: rgba(0,0,0,0.1) 0px 4px 6px;
-  padding: 20px;
-  margin-bottom: 30px; /* Adds vertical spacing between cards */
-}
-  
-  .experience-icon {
-    width: 50px;
-    height: auto;
-  }
-  
-  .experience-info {
-    margin-left: 15px;
-  }
-  
-  .experience-info h3 {
-    font-size: 1.25rem;
-  }
-  
-  .experience-info p {
-    font-size: .95rem;
-  }
-  
-/* Project Card */
-.project-card {
-  background-color: #ffffff; /* White background for cards */
-  border-radius: 8px;
-  box-shadow: rgba(0, 0, 0, 0.1) 0px 4px 6px; /* Subtle shadow for depth */
-  display: flex;
-  flex-direction: column; /* Stacks content vertically */
-  justify-content: space-between; /* Ensures even spacing between elements */
-  height: 100%; /* Ensures uniform height for all cards */
+  margin-top: -10px; /* Adjust text position */
 }
 
-/* Image Styling */
+
+/* Projects Section */
+#projects {
+  margin-bottom: 200px; /* Space below projects */
+}
+
+.section {
+  padding: 60px;
+}
+
+.section h2 {
+  text-align: center;
+  font-size: 2rem;
+}
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+.project-card {
+  background-color: #ffffff; /* White card background */
+  border-radius: 8px;
+  box-shadow: rgba(0, 0, 0, 0.1) 0px 4px 6px; /* Subtle shadow */
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%; /* Uniform card height */
+}
+
+.project-card:hover {
+  background-color: #f0f0f0; /* Light gray on hover */
+  transform: scale(1.03); /* Slight zoom */
+  box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.2); /* Enhanced shadow on hover */
+}
+
 .project-img {
   width: 100%;
-  height: 200px; /* Ensures all images have the same height */
-  object-fit: cover; /* Ensures images are cropped proportionally to fit the container */
-  border-bottom: 2px solid #ddd; /* Light gray border below the image */
+  height: 200px; /* Consistent image height */
+  object-fit: cover; /* Proportional image cropping */
+  border-bottom: 2px solid #ddd; /* Light gray border */
 }
 
-/* Project Info Styling */
 .project-info {
   padding: 15px;
   display: flex;
-  flex-direction: column; /* Stacks title, description, and tags vertically */
+  flex-direction: column;
 }
 
 .project-info h3 {
   font-size: 1.25rem;
-  color: #333; /* Dark gray text for project titles */
+  color: #333; /* Dark gray project title */
 }
 
 .project-info p {
   font-size: 0.95rem;
-  color: #555; /* Medium gray text for descriptions */
+  color: #555; /* Medium gray description text */
 }
 
 .tags {
-  margin-top: auto; /* Pushes tags to the bottom of the card */
+  margin-top: auto; /* Push tags to bottom */
 }
 
 .tags span {
   display: inline-block;
-  background-color: #e0e0e0; /* Light gray for tags */
-  color: #333; /* Dark gray text for tags */
+  background-color: #e0e0e0; /* Light gray tags */
+  color: #333; /* Dark gray tag text */
   font-size: 0.8rem;
   padding: 5px 10px;
   border-radius: 15px;
 }
-  
 
-  /* Experience Section */
-  .experience-card {
-    display: flex;
-    align-items: center;
-    background-color: #ffffff; /* White background for experience card */
-    border-radius: 8px;
-    box-shadow: rgba(0,0,0,0.1) 0px 4px 6px; /* Subtle shadow for depth */
-    padding: 20px;
-  }
-  
-  .experience-icon {
-    width: 50px;
-    height: auto;
-  }
-  
-  .experience-info {
-    margin-left: 15px;
-  }
-  
-  .experience-info h3 {
-    font-size: 1.25rem;
-  }
-  
-  .experience-info p {
-    font-size: .95rem;
-  }
-  
+
+/* Experience Section */
+#experience {
+  margin-top: 200px; /* Space above experience */
+}
+
+.experience-card {
+  display: flex;
+  align-items: center;
+  background-color: #ffffff; /* White background */
+  border-radius: 8px;
+  box-shadow: rgba(0, 0, 0, 0.1) 0px 4px 6px; /* Subtle shadow */
+  padding: 20px;
+  margin-bottom: 30px; /* Spacing between cards */
+}
+
+.experience-icon {
+  width: 50px;
+  height: auto;
+}
+
+.experience-info {
+  margin-left: 15px;
+}
+
+.experience-info h3 {
+  font-size: 1.25rem;
+}
+
+.experience-info p {
+  font-size: 0.95rem;
+}
+
+
 /* Footer Section */
 .footer {
-    text-align: center;
-    background-color: #ffffff; /* White background for footer */
-    color: #555; /* Medium gray text */
-    padding: 20px;
-    font-size: 0.9rem;
-    border-top: 1px solid #ddd; /* Light gray border at the top of the footer */
-  }
-  
-  .footer a {
-    color: #333; /* Dark gray text for links in the footer */
-    text-decoration: none;
-  }
-  
-  .footer a:hover {
-    color: #000; /* Black text on hover */
-  }
-  
+  text-align: center;
+  background-color: #ffffff; /* White background */
+  color: #555; /* Medium gray text */
+  padding: 20px;
+  font-size: 0.9rem;
+  border-top: 1px solid #ddd; /* Light gray border */
+}
 
-/* Social Links */
+.footer a {
+  color: #333; /* Dark gray footer link text */
+  text-decoration: none;
+}
+
+.footer a:hover {
+  color: #000; /* Black on hover */
+}
+
 .social-links {
-  margin-top: 5px; /* Adds space above the icons */
+  margin-top: 5px;
   display: flex;
-  justify-content: center; /* Centers the icons horizontally */
-  gap: 15px; /* Adds spacing between icons */
+  justify-content: center;
+  gap: 15px;
 }
 
 .social-links a {
   color: #333; /* Default icon color */
   font-size: 15px; /* Icon size */
 }
-  
-  /* Responsive Design */
-  @media (max-width: 768px) {
-    .navbar {
+
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .navbar {
       flex-direction: column;
       align-items: center;
-    }
-  
-    .nav-links {
+  }
+
+  .nav-links {
       padding-top: 10px;
       flex-direction: column;
       gap: 10px;
-    }
-  
-    .profile-pic {
-      width: 120px; /* Smaller profile picture on smaller screens */
-      height: 120px;
-    }
-  
-    .project-grid {
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); /* Adjust grid for smaller screens */
-    }
   }
-  
+
+  .profile-pic {
+      width: 120px;
+      height: 120px;
+  }
+
+  .project-grid {
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  }
+}
