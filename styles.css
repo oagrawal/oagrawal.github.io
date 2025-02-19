@@ -171,31 +171,50 @@ body {
 
 .experience-card {
   display: flex;
-  align-items: center;
-  background-color: #ffffff; /* White background */
+  align-items: flex-start; /* Align items to the top of the card */
+  background-color: #ffffff;
   border-radius: 8px;
-  box-shadow: rgba(0, 0, 0, 0.1) 0px 4px 6px; /* Subtle shadow */
+  box-shadow: rgba(0, 0, 0, 0.1) 0px 4px 6px;
   padding: 20px;
-  margin-bottom: 30px; /* Spacing between cards */
+  margin-bottom: 30px;
 }
 
 .experience-icon {
-  width: 50px;
+  width: 80px; /* Increased icon size */
   height: auto;
+  margin-right: 20px; /* Space between icon and info */
 }
 
 .experience-info {
-  margin-left: 15px;
+  flex: 1; /* Allow info section to take up available space */
 }
 
 .experience-info h3 {
-  font-size: 1.25rem;
+  font-size: 1.4rem; /* Slightly larger title */
+  margin-bottom: 5px; /* Space below title */
 }
 
-.experience-info p {
+.experience-details {
+  display: flex;
+  flex-wrap: wrap; /* Allow items to wrap on smaller screens */
+  margin-bottom: 10px; /* Space below details */
   font-size: 0.95rem;
+  color: #555; /* Slightly lighter text color */
 }
 
+.company {
+  margin-right: 15px; /* Space between details */
+}
+
+.experience-bullets {
+  list-style-type: disc; /* Use bullet points */
+  padding-left: 20px; /* Indent bullet points */
+  margin-top: 10px; /* Space above bullet points */
+}
+
+.experience-bullets li {
+  margin-bottom: 5px; /* Space between bullet points */
+}
 
 /* Footer Section */
 .footer {
