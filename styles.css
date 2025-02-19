@@ -164,6 +164,18 @@ body {
 }
 
 
+/* fade in and out */
+#projects, #experience {
+  opacity: 0; /* Initially hidden */
+  transition: opacity 1s ease-in-out; /* Smooth transition */
+}
+
+#projects.active, #experience.active {
+  opacity: 1; /* Shown when active */
+}
+
+
+
 /* Experience Section */
 #experience {
   margin-top: 200px; /* Space above experience */
