@@ -81,7 +81,7 @@ body {
 }
 
 .profile p {
-  max-width: 600px;
+  max-width: 800px;
   margin-top: -10px; /* Moves the text slightly upward */
 }
   
@@ -150,14 +150,15 @@ body {
   }
   
   /* Experience Section */
-  .experience-card {
-    display: flex;
-    align-items: center;
-    background-color: #ffffff; /* White background for experience card */
-    border-radius: 8px;
-    box-shadow: rgba(0,0,0,0.1) 0px 4px 6px; /* Subtle shadow for depth */
-    padding: 20px;
-  }
+.experience-card {
+  display: flex;
+  align-items: center;
+  background-color: #ffffff;
+  border-radius: 8px;
+  box-shadow: rgba(0,0,0,0.1) 0px 4px 6px;
+  padding: 20px;
+  margin-bottom: 30px; /* Adds vertical spacing between cards */
+}
   
   .experience-icon {
     width: 50px;
