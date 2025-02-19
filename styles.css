@@ -23,25 +23,28 @@ body {
   
   .navbar {
     display: flex;
-    justify-content: space-between;
+    justify-content: space-between; /* Separates logo and links */
     align-items: center;
-    padding: 20px;
+    width: 100%; /* Ensures navbar spans full header width */
   }
   
+  .nav-links {
+    list-style-type: none;
+    display: flex;
+    margin-left: auto; /* Pushes links to the right */
+    gap: 20px; /* Adds spacing between links */
+  }
+  
+  .nav-links li {
+    margin: 0; /* Remove default margins */
+  }
+    
   .logo {
     font-weight: bold;
     font-size: 1.5rem;
     color: #333; /* Dark gray text for logo */
   }
   
-  .nav-links {
-    list-style-type: none;
-    display: flex;
-  }
-  
-  .nav-links li {
-    margin: 0px 15px;
-  }
   
   .nav-links a {
     text-decoration: none;
