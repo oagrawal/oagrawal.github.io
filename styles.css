@@ -226,6 +226,7 @@ body {
   border-radius: 15px;
 }
   
+
   /* Experience Section */
   .experience-card {
     display: flex;
@@ -271,6 +272,20 @@ body {
   .footer a:hover {
     color: #000; /* Black text on hover */
   }
+  
+
+/* Social Links */
+.social-links {
+  margin-top: 5px; /* Adds space above the icons */
+  display: flex;
+  justify-content: center; /* Centers the icons horizontally */
+  gap: 15px; /* Adds spacing between icons */
+}
+
+.social-links a {
+  color: #333; /* Default icon color */
+  font-size: 15px; /* Icon size */
+}
   
   /* Responsive Design */
   @media (max-width: 768px) {
