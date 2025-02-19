@@ -311,5 +311,40 @@ body {
       grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
   }
 
+  /* Experience Card Adjustments for Mobile */
+  .experience-card {
+    flex-direction: column; /* Stack icon and info vertically */
+    align-items: center; /* Center items horizontally */
+    text-align: center; /* Center text within card */
+    padding: 15px; /* Reduce padding */
+  }
+  .experience-icon {
+    width: 60px; /* Adjust icon size for smaller screens */
+    height: auto;
+    margin-right: 0; /* Remove right margin */
+    margin-bottom: 10px; /* Add margin below icon */
+  }
+  .experience-info {
+    margin-left: 0; /* Remove left margin */
+  }
 
+  .experience-details {
+      flex-direction: column; /* Stack details vertically */
+      align-items: center; /* Center details horizontally */
+      margin-bottom: 15px; /* Increase margin below details */
+  }
+
+  .company {
+      margin: 5px 0; /* Add top/bottom margin for spacing */
+      text-align: center; /* Center text within details */
+  }
+
+  .experience-bullets {
+      padding-left: 20px; /* Adjust bullet point indentation */
+      text-align: left; /* Align bullet points to the left */
+  }
+
+  .experience-bullets li {
+      margin-bottom: 10px; /* Increase spacing between bullets */
+  }
 }
