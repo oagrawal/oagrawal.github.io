@@ -16,16 +16,32 @@
 <header class="header">
   <div class="navbar">
     <h1 class="logo">Om Agrawal</h1>
-    <nav>
-      <ul class="nav-links">
+    <nav class="nav-links">
+      <ul>
         <li><a href="#top">About Me</a></li>
         <li><a href="#projects">Projects</a></li>
         <li><a href="#experience">Experience</a></li>
-        <!-- <li><a href="#resume">Resume</a></li> -->
+        <li><a href="#resume">Resume</a></li>
       </ul>
     </nav>
+    <!-- Hamburger Menu Icon -->
+    <div class="hamburger" onclick="toggleMenu()">
+      <div class="bar"></div>
+      <div class="bar"></div>
+      <div class="bar"></div>
+    </div>
   </div>
-</header>
+  
+  <!-- Sidebar for Mobile -->
+  <div id="sidebar" class="sidebar">
+    <ul>
+      <li><a href="#top">About Me</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#resume">Resume</a></li>
+    </ul>
+  </div>
+  </header>
 
 <!-- Profile Section -->
 <div class="profile">
