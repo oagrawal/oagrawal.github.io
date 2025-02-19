@@ -1,147 +1,145 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Om Agrawal - Portfolio</title>
-  <link rel="stylesheet" href="styles.css">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
-
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Om Agrawal - Portfolio</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
 </head>
 <body id="top">
 
-
-<!-- Sticky Navigation Bar -->
-<header class="header">
-  <div class="navbar">
-    <h1 class="logo">Om Agrawal</h1>
-    <nav class="nav-links">
-      <ul>
-        <li><a href="#top">About Me</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#experience">Experience</a></li>
-        <!-- <li><a href="#resume">Resume</a></li> -->
-      </ul>
-    </nav>
-  </header>
-
-<!-- Profile Section -->
-<div class="profile">
-  <img src="profile.jpg" alt="Om Agrawal" class="profile-pic">
-  <h1>Hey, I'm Om</h1>
-  <p>I'm a CS student at UT Austin, passionate about building solutions to real problems.</p>
-  
-  <!-- Social Links -->
-  <div class="social-links">
-    <a href="https://www.linkedin.com/in/omagr" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-      <i class="fab fa-linkedin"></i>
-    </a>
-    <a href="https://github.com/oagrawal" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-      <i class="fab fa-github"></i>
-    </a>
-  </div>
-</div>
-
-
-
-
-<!-- Projects Section -->
-<section id="projects" class="section">
-    <h2>Projects</h2>
-    <div class="project-grid">
-      <!-- Project 1 -->
-      <div class="project-card">
-        <img src="./images/gitagpt_demo.jpg" alt="Bhagavad-GPT Project" class="project-img">
-        <div class="project-info">
-          <h3>Bhagavad-GPT</h3>
-          <p>Implemented a customized RAG model centered on the "Bhagavad Gita," optimizing output by referencing an authoritative knowledge base.</p>
-          <div class="tags">
-            <span>Langchain</span>
-            <span>OpenAI API</span>
-            <span>Flask</span>
-            <span>Pinecone</span>
-          </div>
+    <header class="header">
+        <div class="navbar">
+            <h1 class="logo">Om Agrawal</h1>
+            <nav class="nav-links">
+                <ul>
+                    <li><a href="#top">About Me</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#experience">Experience</a></li>
+                </ul>
+            </nav>
         </div>
-      </div>
-  
-      <!-- Project 2 -->
-      <div class="project-card">
-        <img src="./images/shareai_demo.png" alt="ShareAI Project" class="project-img">
-        <div class="project-info">
-          <h3>ShareAI</h3>
-          <p>An AI-powered photo-sharing application utilizing facial recognition for automatic photo sharing with recognized friends.</p>
-          <div class="tags">
-            <span>React Native</span>
-            <span>Supabase</span>
-            <span>DeepFace</span>
-          </div>
+    </header>
+
+    <div class="profile">
+        <img src="profile.jpg" alt="Om Agrawal" class="profile-pic">
+        <h1>Hey, I'm Om</h1>
+        <p>I'm a CS student at UT Austin, passionate about building solutions to real problems.</p>
+
+        <div class="social-links">
+            <a href="https://www.linkedin.com/in/omagr" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                <i class="fab fa-linkedin"></i>
+            </a>
+            <a href="https://github.com/oagrawal" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                <i class="fab fa-github"></i>
+            </a>
         </div>
-      </div>
+    </div>
+
+
+
+    <section id="projects" class="section">
+      <h2>Projects</h2>
+      <div class="project-grid">
   
-      <!-- Project 3 -->
-      <div class="project-card">
-        <img src="./images/Lip_Reader.png" alt="Lip Reader Project" class="project-img">
-        <div class="project-info">
-          <h3>Lip Reader</h3>
-          <p>A deep convolutional neural network capable of reading lips with over 97.5% validation accuracy.</p>
-          <div class="tags">
-            <span>TensorFlow</span>
-            <span>Keras</span>
-            <span>Python</span>
+          <div class="project-card">
+              <img src="./images/gitagpt_demo.jpg" alt="Bhagavad-GPT Project" class="project-img">
+              <div class="project-info">
+                  <div class="project-title-container">  <h3>Bhagavad-GPT</h3>
+                      <a href="https://github.com/oagrawal/Bhagavad-GPT" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="GitHub">
+                          <i class="fas fa-external-link-alt"></i>  </a>
+                  </div>
+                  <p>Implemented a customized RAG model centered on the "Bhagavad Gita," optimizing output by referencing an authoritative knowledge base.</p>
+                  <div class="tags">
+                      <span>Langchain</span>
+                      <span>OpenAI API</span>
+                      <span>Flask</span>
+                      <span>Pinecone</span>
+                  </div>
+              </div>
           </div>
-        </div>
-      </div>
-    </div>
-  </section>
   
+          <div class="project-card">
+              <img src="./images/shareai_demo.png" alt="ShareAI Project" class="project-img">
+              <div class="project-info">
+                  <div class="project-title-container">
+                      <h3>ShareAI</h3>
+                      <a href="https://github.com/oagrawal/ShareAI" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="GitHub">
+                          <i class="fas fa-external-link-alt"></i>
+                      </a>
+                  </div>
+                  <p>An AI-powered photo-sharing application utilizing facial recognition for automatic photo sharing with recognized friends.</p>
+                  <div class="tags">
+                      <span>React Native</span>
+                      <span>Supabase</span>
+                      <span>DeepFace</span>
+                  </div>
+              </div>
+          </div>
+  
+          <div class="project-card">
+              <img src="./images/Lip_Reader.png" alt="Lip Reader Project" class="project-img">
+              <div class="project-info">
+                  <div class="project-title-container">
+                      <h3>Lip Reader</h3>
+                      <a href="https://github.com/oagrawal/Lip_Reader/tree/main" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="GitHub">
+                          <i class="fas fa-external-link-alt"></i>
+                      </a>
+                  </div>
+                  <p>A deep convolutional neural network capable of reading lips with over 97.5% validation accuracy.</p>
+                  <div class="tags">
+                      <span>TensorFlow</span>
+                      <span>Keras</span>
+                      <span>Python</span>
+                  </div>
+              </div>
+          </div>
+  
+      </div>
+    </section>
 
-<!-- Experience Section -->
-<section id="experience" class="section">
-  <h2>Experience</h2>
+    <section id="experience" class="section">
+        <h2>Experience</h2>
 
-  <!-- First Experience Card -->
-  <div class="experience-card">
-    <img src="./images/UTNS_logo.jpg" alt="" class="experience-icon">
-    <div class="experience-info">
-      <h3>Undergraduate Researcher</h3>
-      <p><strong>UT Networked Systems Research Group, Austin, TX</strong></p>
-      <p>Designing a resource allocation mechanism to reduce variability in encoding time for input modalities, reducing pipeline bubbles in multimodal AI models.</p>
-    </div>
-  </div>
+        <div class="experience-card">
+            <img src="./images/UTNS_logo.jpg" alt="" class="experience-icon">
+            <div class="experience-info">
+                <h3>Undergraduate Researcher</h3>
+                <p><strong>UT Networked Systems Research Group, Austin, TX</strong></p>
+                <p>Designing a resource allocation mechanism to reduce variability in encoding time for input modalities, reducing pipeline bubbles in multimodal AI models.</p>
+            </div>
+        </div>
 
-  <!-- FAA Experience -->
-  <div class="experience-card">
-    <img src="./images/faa_seal.png" alt="FAA Logo" class="experience-icon">
-    <div class="experience-info">
-      <h3>Intern, Office of Senior Technical Experts</h3>
-      <p><strong>Federal Aviation Administration, Washington, D.C. / Irving, TX</strong></p>
-      <p>June 2023 – Present<br>
-      • Developed an algorithm using position and time calculations from 50 million datapoints of Authoritative FAA ADS-B data to detect aircraft GPS location "jumps"<br>
-      • Engineered an application displaying geographic flight track data with detected jumps using our "Jump" algorithm, Kepler.gl, and Streamlit<br>
-      • Worked directly under the FAA's Chief Scientific Technical Advisor for Satellite Navigation Systems and collaborated with Stanford/Virginia Tech researchers</p>
-    </div>
-  </div>
+        <div class="experience-card">
+            <img src="./images/faa_seal.png" alt="FAA Logo" class="experience-icon">
+            <div class="experience-info">
+                <h3>Intern, Office of Senior Technical Experts</h3>
+                <p><strong>Federal Aviation Administration, Washington, D.C. / Irving, TX</strong></p>
+                <p>June 2023 – Present<br>
+                    • Developed an algorithm using position and time calculations from 50 million datapoints of Authoritative FAA ADS-B data to detect aircraft GPS location "jumps"<br>
+                    • Engineered an application displaying geographic flight track data with detected jumps using our "Jump" algorithm, Kepler.gl, and Streamlit<br>
+                    • Worked directly under the FAA's Chief Scientific Technical Advisor for Satellite Navigation Systems and collaborated with Stanford/Virginia Tech researchers</p>
+            </div>
+        </div>
 
-  <!-- UT Austin Course Assistant Experience -->
-  <div class="experience-card">
-    <img src="./images/UT-logo.png" alt="UT Austin Logo" class="experience-icon">
-    <div class="experience-info">
-      <h3>Undergraduate Course Assistant, Discrete Mathematics</h3>
-      <p><strong>UT Austin Computer Science, Austin, TX</strong></p>
-      <p>August 2023 – May 2024<br>
-      • Helped students with topics including Proposition Logic, Proof Techniques, Graph Theory, and Asymptotic Notation<br>
-      • Conducted discussion sections, created practice questions, and graded assignments/exams</p>
-    </div>
-  </div>
-</section>
+        <div class="experience-card">
+            <img src="./images/UT-logo.png" alt="UT Austin Logo" class="experience-icon">
+            <div class="experience-info">
+                <h3>Undergraduate Course Assistant, Discrete Mathematics</h3>
+                <p><strong>UT Austin Computer Science, Austin, TX</strong></p>
+                <p>August 2023 – May 2024<br>
+                    • Helped students with topics including Proposition Logic, Proof Techniques, Graph Theory, and Asymptotic Notation<br>
+                    • Conducted discussion sections, created practice questions, and graded assignments/exams</p>
+            </div>
+        </div>
+    </section>
 
-  <!-- Footer -->
-  <footer class="footer">
-    &copy; 2025 Om Agrawal. All rights reserved.
-  </footer>
+    <footer class="footer">
+        &copy; 2025 Om Agrawal. All rights reserved.
+    </footer>
 
-  <!-- JavaScript -->
-  <script src="script.js"></script>
+    <script src="script.js"></script>
 </body>
 </html>

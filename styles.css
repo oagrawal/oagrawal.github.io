@@ -144,6 +144,12 @@ body {
   color: #555; /* Medium gray description text */
 }
 
+.project-title-container {
+  display: flex; /* Use flexbox for alignment */
+  align-items: center; /* Vertically center items */
+  justify-content: space-between;  /* Align items to start and end */
+}
+
 .tags {
   margin-top: auto; /* Push tags to bottom */
 }
