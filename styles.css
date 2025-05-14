@@ -142,6 +142,7 @@ body {
   padding: 15px;
   display: flex;
   flex-direction: column;
+  height: 100%; /* Make project-info take full height inside the card */
 }
 
 .project-info h3 {
@@ -154,14 +155,55 @@ body {
   color: #555; /* Medium gray description text */
 }
 
+/* .project-title-container h3 {
+  max-width: 80%;  
+  overflow: hidden; 
+}
+
+.project-title-container a {
+  flex-shrink: 0;  
+  display: flex;
+  align-items: right;
+  justify-content: right;
+  min-width: 24px;  
+}
+
+.project-title-container h3 {
+  margin: 0;
+  padding: 0;
+  line-height: 1.2;
+} */
+
+/* Add this to ensure the title and link are on the same line */
 .project-title-container {
-  display: flex; /* Use flexbox for alignment */
-  align-items: center; /* Vertically center items */
-  justify-content: space-between;  /* Align items to start and end */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px; /* Add space between title and description */
+}
+
+/* Fix the heading styles */
+.project-title-container h3 {
+  max-width: 80%;
+  margin: 0;
+  padding: 0;
+  line-height: 1.2;
+  overflow: hidden;
+  text-overflow: ellipsis; /* Add ellipsis for overflow text */
+}
+
+/* Fix the external link icon alignment */
+.project-title-container a {
+  display: flex;
+  align-items: center;
+  justify-content: center; /* Changed from "right" which isn't valid */
+  min-width: 24px;
+  height: 24px; /* Match the height to ensure vertical centering */
+  flex-shrink: 0;
 }
 
 .tags {
-  margin-top: auto; /* Push tags to bottom */
+  margin-top: auto; /* Push tags to the bottom */
 }
 
 .tags span {
@@ -171,6 +213,28 @@ body {
   font-size: 0.8rem;
   padding: 5px 10px;
   border-radius: 15px;
+}
+
+.award-badge {
+  display: inline-block;
+  background-color: #f0c14b; /* Gold/yellow background */
+  color: #333; /* Dark text for readability */
+  padding: 6px 12px;
+  border-radius: 15px;
+  font-weight: 600; /* Semi-bold text */
+  font-size: 0.9rem;
+  margin: 8px 0 12px 0;
+  border: 1px solid #e5b93d; /* Darker border */
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Subtle shadow */
+  max-width: fit-content;
+}
+
+/* Add hover effect to make it more interactive */
+.award-badge:hover {
+  background-color: #e5b93d;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+  transition: all 0.3s ease;
 }
 
 
