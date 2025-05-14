@@ -45,6 +45,12 @@ body {
   margin: 0;
 }
 
+.logo a {
+  text-decoration: none;
+  color: #555; /* Medium gray link text */
+
+}
+
 .nav-links a {
   text-decoration: none;
   color: #555; /* Medium gray link text */
