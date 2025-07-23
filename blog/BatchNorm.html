@@ -31,16 +31,16 @@
         <span class="blog-date">July 22, 2025</span>
         <article>
             <h3>Intro</h3>
-            <p>As we think about making larger models, we need to look into some key aspects of our models: the activations and the gradients. By studying activations and gradients we will learn that currently we are handling our activations and gradients very haphazardly. To train deeper neural networks reliably, we will need a mechanism that will stabilize the activations - the mechanism I am talking about is BatchNorm layer. Additionally, studying activations during training and gradients during backprop will help us understand the history of the later models -> RNNs, GRUs, Transformers, etc while RNNs are universal approimators, not easily optimizable with first order gradient techniques that we use. why are they not optimazable? key is to understand gradients and activations and how they behave during trainnig. GRUs and Transformers have tried to improve that situation.</p>
+            <p>As we think about making larger models, we need to look into some key aspects of our models: <b>the activations and the gradients</b>. By studying activations and gradients we will learn that currently we are handling our activations and gradients very haphazardly. To train deeper neural networks reliably, we will need a mechanism that will stabilize the activations - the mechanism I am talking about is <b>BatchNorm layer</b>. Additionally, studying activations during training and gradients during backprop will help us understand the history of the later models -> RNNs, GRUs, Transformers, etc while RNNs are universal approimators, not easily optimizable with first order gradient techniques that we use. why are they not optimazable? key is to understand gradients and activations and how they behave during trainnig. GRUs and Transformers have tried to improve that situation.</p>
             
-            <h3>Summary</h3>
-            <p>
+            <div class="highlight-section">
+                <h3>Summary</h3>
                 <ul>
                     <li><b>Batch Norm Layer:</b> We will look at some troublesome spots on our model right now, and will introduce some fixes to fix the troublesome spots. This overall mechanism is what is known as a BatchNorm layer</li>
                     <li><b>PyTorchify our model:</b> As we create larger models and delve further into research, we will encounter an increased amount of model code written in PyTorch. We will PyTorch-ify our code to convert our (somewhat) organized code into a PyTorch style model</li>
                     <li><b>Diagnostic tools:</b> I will show code for the diagnostic tool, and explain how to use it. These diagnostic tools will give you a good idea of how well the model internals are working</li>
                 </ul>
-            </p>
+            </div>
 
             <h3>Here is our model so far:</h3>
             <pre><code>
@@ -135,7 +135,7 @@ val 2.1710422039031982
                 </code></pre>
             </p>
 
-            <p>Let’s try to improve our model, and in that process demonstrate why BatchNorm would be useful.</p>
+            <p>Let’s try to improve our model, and in that process demonstrate why <b>BatchNorm</b> would be useful.</p>
             <p>First thing is first, the initial loss is too high. Even if we had a completely uniform distribution for the prediction of the next character, that means the loss would be:</p>
             <pre><code>
 -torch.tensor(1/27.0).log()
@@ -145,26 +145,26 @@ val 2.1710422039031982
             <pre><code>
 logits = h @ W2 + b2 # output layer
             </code></pre>
-            <p>To make the logits 0, we can try to make b2 zero, and W2 close to 0 (dont change the h, as those are values calculated from the previous layers). We make the following changes:</p>
+            <p>To make the logits 0, we can try to make <code>b2</code> zero, and <code>W2</code> close to 0 (dont change the <code>h</code>, as those are values calculated from the previous layers). We make the following changes:</p>
             <pre><code>
 W2 = torch.randn((n_hidden, vocab_size),          generator=g) * 0.01 # make logits initally be close to 0
 b2 = torch.randn(vocab_size,                      generator=g) * 0 # make logits at init be close to 0
             </code></pre>
-            <p>after decreasing b2 and W2, losses are:</p>
+            <p>after decreasing <code>b2</code> and <code>W2</code>, losses are:</p>
             <pre><code>
 train 2.069589138031006
 val 2.1310746669769287
             </code></pre>
             <p>Okay, logits are okay, but this is like cleaning the outside of the cage without taking care of the bird inside. Let’s look deeper - there is a deeper problem with the activations of the hidden layer.</p>
-            <p>h.shape:</p>
+            <p><code>h.shape</code>:</p>
             <pre><code>
 torch.Size([32, 200])
             </code></pre>
-            <p>plt.hist(h.view(-1).tolist(), 50);</p>
+            <p><code>plt.hist(h.view(-1).tolist(), 50);</code></p>
             <img src="../images/batchnorm/image1.png" alt="majority of activations being -1 and 1" class="blog-post-image">
-            <p>most values are -1 and 1, tanh is very active</p>
-            <p>why is this? because the preactivation distribution is very broad:</p>
-            <p>plt.hist(hpreact.view(-1).tolist(), 50);</p>
+            <p>Most values are -1 and 1, <i>tanh is very active</i>.</p>
+            <p>Why is this? Because the preactivation distribution is very broad:</p>
+            <p><code>plt.hist(hpreact.view(-1).tolist(), 50);</code></p>
             <img src="../images/batchnorm/image2.png" alt="preactivations are very broad" class="blog-post-image">
             <p>Why are the activations being so a problem? Lets look at the micrograd code we had written:</p>
             <pre><code>
@@ -177,25 +177,29 @@ def tanh(self):
     out._backward = _backward
     return out
             </code></pre>
-            <p>When the outputs of the preactivation are 1 or -1, then we set self.grad = (1 - t*2) * out.grad, whatever out.grad was, we are killing the backprop because our t value is 1 or -1. When tanh is 0, the tanh unit is inactive and the gradient passes through. The closer you are to 1 or -1, the more the grad is squashed. If all of these outputs of h (after the tanh) are 1 or -1, the gradients that are flowing through tanh are stopped</p>
+            <p>When the outputs of the preactivation are 1 or -1, then we set <code>self.grad = (1 - t*2) * out.grad</code>, whatever <code>out.grad</code> was, we are killing the backprop because our <code>t</code> value is 1 or -1. When tanh is 0, the tanh unit is inactive and the gradient passes through. The closer you are to 1 or -1, the more the grad is squashed. If all of these outputs of <code>h</code> (after the tanh) are 1 or -1, the gradients that are flowing through tanh are stopped</p>
             <p>Essentially, if the activations for a tanh neuron are 1 or -1, we kill the gradients, and no learning happens.</p>
-            <p>Let's see the health of the h layer (after tanh):</p>
-            <p>plt.figure(figsize=(20,10))</p>
-            <p>plt.imshow(h.abs() > 0.99, cmap='gray', interpolation='nearest')</p>
+            <p>Let's see the health of the <code>h</code> layer (after tanh):</p>
+            <p><code>plt.figure(figsize=(20,10))</code></p>
+            <p><code>plt.imshow(h.abs() > 0.99, cmap='gray', interpolation='nearest')</code></p>
             <p>The image below has a shape of 32 * 200, as it's 200 neurons (on the x-axis), for the 32 examples (y-axis)</p>
             <img src="../images/batchnorm/image3.png" alt="health of tanh neurons across all examples" class="blog-post-image">
-            <p>A lot of the image is white, which means the tanh neurons are very “active”. This means that they are all are in the flat tail of the tanh function, where their gradient is being destroyed. Thank goodness we dont see a white column. If an entire column were white, that would mean we have a dead neuron, where no single example activates it in the non-flat region, and it will never learn. At least neurons are learning from some example, but you can see how this is not an ideal scenario.</p>
-            <p>BTW, this is not just an issue for tanh non-linearities. The sigmoid non-linearity also has this issue, and so does ReLU (for values less than 0). Leaky ReLU and ELU suffer less from this. A neuron can become overactivated at initialization of the weights and biases (like it occurred for us), but also if the learning rate is too high. A high learning rate can knock a neuron out of the data manifold, and the neuron can remain dead forever. This is like "brain damage" in the mind of a neural network.</p>
-            <p>Let’s fix this.</p>
-            <p>The preactivation for the hidden state, `hpreact`, is too extreme and far from 0. We need to make it closer to 0. To do this, we can set `b1` to 0 (or close to it) and squash `W1`.</p>
-            <p>change:</p>
-            <pre><code>
+            <p>A lot of the image is white, which means the tanh neurons are very “active”. This means that they are all are in the flat tail of the tanh function, where their gradient is being destroyed. Thank goodness we dont see a white column. If an entire column were white, that would mean we have a <b>dead neuron</b>, where no single example activates it in the non-flat region, and it will never learn. At least neurons are learning from some example, but you can see how this is not an ideal scenario.</p>
+            <p>BTW, this is not just an issue for tanh non-linearities. The sigmoid non-linearity also has this issue, and so does ReLU (for values less than 0). Leaky ReLU and ELU suffer less from this. A neuron can become overactivated at initialization of the weights and biases (like it occurred for us), but also if the learning rate is too high. A high learning rate can knock a neuron out of the data manifold, and the neuron can remain dead forever. This is like <i>"brain damage"</i> in the mind of a neural network.</p>
+            
+            <div class="highlight-section">
+                <h3>Let’s fix this.</h3>
+                <p>The preactivation for the hidden state, <code>hpreact</code>, is too extreme and far from 0. We need to make it closer to 0. To do this, we can set <code>b1</code> to 0 (or close to it) and squash <code>W1</code>.</p>
+                <p>change:</p>
+                <pre><code>
 W1 = torch.randn((n_embd * block_size, n_hidden), generator=g) * 0.1
 b1 = torch.randn(n_hidden,                        generator=g) * 0.01
-            </code></pre>
-            <p>The `hpreact` distribution is now better:</p>
+                </code></pre>
+            </div>
+
+            <p>The <code>hpreact</code> distribution is now better:</p>
             <img src="../images/batchnorm/image4.png" alt="better preactivation distribution" class="blog-post-image">
-            <p>The `h` distribution (after tanh) is also better:</p>
+            <p>The <code>h</code> distribution (after tanh) is also better:</p>
             <img src="../images/batchnorm/image5.png" alt="better h distribution" class="blog-post-image">
             <p>When we look at the health of the neural net, here’s what we see:</p>
             <img src="../images/batchnorm/image6.png" alt="no white anymore!" class="blog-post-image">
@@ -230,30 +234,30 @@ w = torch.randn(10, 200)
 y = x @ w
             </code></pre>
             <p>x and w by themselves have a gaussian distribution, but when you get their dot product, you find that the spread of the dot product's distribution is larger. In Neural Networks, we don't want our preactivations to explode (and you can see how this problem can be made worse as we increase the number of layers). How do we keep the preactivations from expanding?</p>
-            <p>Well we can element-wise divide the `w` matrix by some scalar. But by how much? We are back at our original question: how do we set these scalars in principled ways?</p>
+            <p>Well we can element-wise divide the <code>w</code> matrix by some scalar. But by how much? We are back at our original question: how do we set these scalars in principled ways?</p>
             <p>From here, we learn that if we want to preserve the spread of the dot product, we divide by the square root of the number of input elements.</p>
             <pre><code>
 x = torch.randn(1000, 10)
 w = torch.randn(10, 200)  / 10**0.5 # divide by sqrt of fanin (number of inputs)
 y = x @ w
             </code></pre>
-            <p>The spread of `y` here is exactly 1 (just like the spread of `x` and `w`). How do we do something similar in the presence of multiple layers in a neural network with nonlinearities?</p>
+            <p>The spread of <code>y</code> here is exactly 1 (just like the spread of <code>x</code> and <code>w</code>). How do we do something similar in the presence of multiple layers in a neural network with nonlinearities?</p>
             <p>There is a research paper that looks into this: <a href="https://arxiv.org/pdf/1502.01852">Delving Deep into Rectifiers: Surpassing Human-Level Performance on ImageNet Classification</a>.</p>
-            <p>From this paper, because they used the ReLU non-linearity, they found that they needed to keep the standard deviation at `sqrt(2/fan_in)`. Again, `fan_in` is the number of input features. So how do you make the gaussian have a certain standard deviation?</p>
-            <p>If you do `torch.randn(10000)`, you have 10,000 numbers that form a gaussian distribution (mean 0, std dev 1). If we want to make the std dev be a certain number, say `x`, then all we need to do is element-wise multiply all the values by `x`.</p>
-            <p>So if we want the values in our weight matrix to have a standard deviation of `sqrt(2/fan_in)`, all we need to do is multiply by `sqrt(2/fan_in)`.</p>
-            <p>Now, we are going with `sqrt(2/fan_in)` because the paper used the ReLU non-linearity. But for a general non-linearity, we want to set the std dev to be `gain / sqrt(fan_in)`. The value of the `gain` depends on which non-linearity you are using.</p>
-            <p>The paper not only shows how to keep the std dev of the activations in the forward pass stable, but it also studies how to keep the distribution of gradients in the backward pass stable as well. They found that, if you keep one stable (say we keep activations in the forward pass stable by keeping the std dev `gain / sqrt(fan_in)`), the spread of the other will be okay too (so gradients will be okay too, no need to stabilize those separately.)</p>
-            <p>This initialization of the weights, which sets the standard deviation to `gain / sqrt(fan_in)`, is called Kaiming initialization (Kaiming was the first author on the paper).</p>
+            <p>From this paper, because they used the ReLU non-linearity, they found that they needed to keep the standard deviation at <code>sqrt(2/fan_in)</code>. Again, <code>fan_in</code> is the number of input features. So how do you make the gaussian have a certain standard deviation?</p>
+            <p>If you do <code>torch.randn(10000)</code>, you have 10,000 numbers that form a gaussian distribution (mean 0, std dev 1). If we want to make the std dev be a certain number, say <code>x</code>, then all we need to do is element-wise multiply all the values by <code>x</code>.</p>
+            <p>So if we want the values in our weight matrix to have a standard deviation of <code>sqrt(2/fan_in)</code>, all we need to do is multiply by <code>sqrt(2/fan_in)</code>.</p>
+            <p>Now, we are going with <code>sqrt(2/fan_in)</code> because the paper used the ReLU non-linearity. But for a general non-linearity, we want to set the std dev to be <code>gain / sqrt(fan_in)</code>. The value of the <code>gain</code> depends on which non-linearity you are using.</p>
+            <p>The paper not only shows how to keep the std dev of the activations in the forward pass stable, but it also studies how to keep the distribution of gradients in the backward pass stable as well. They found that, if you keep one stable (say we keep activations in the forward pass stable by keeping the std dev <code>gain / sqrt(fan_in)</code>), the spread of the other will be okay too (so gradients will be okay too, no need to stabilize those separately.)</p>
+            <p>This initialization of the weights, which sets the standard deviation to <code>gain / sqrt(fan_in)</code>, is called <b>Kaiming initialization</b> (Kaiming was the first author on the paper).</p>
             <pre><code>
 # how to init weights in pytorch?
 # torch.nn.init.kaiming_normal_(tensor, a=0, mode='fan_in', nonlinearity='leaky_relu', generator=None)
 # mode - normalize activations or gradients? paper says doesnt matter, keep it as default - 'fan-in'
 # nonlinearity type - gain will be different
             </code></pre>
-            <p>What does `gain` represent? Why do we need it? Tanh is a squashing function, so to fight the squeezing, we need to boost the values to normalize them.</p>
+            <p>What does <code>gain</code> represent? Why do we need it? Tanh is a squashing function, so to fight the squeezing, we need to boost the values to normalize them.</p>
             <p>A couple of years ago, the initialization of weights mattered a lot to keep the distribution of activations and gradients in check. But now, modern innovations keep everything more well-behaved and stable. Examples of these innovations include residual connections, normalization layers (batch normalization, layer normalization, group normalization), and better optimizers (not just SGD, but also Adam, RMSProp).</p>
-            <p>So, with all of these modern innovations, people often just divide the weight matrix element-wise by the square root of the fan-in. If we want to be more precise, we want to set the standard deviation to be `gain / sqrt(fan_in)`.</p>
+            <p>So, with all of these modern innovations, people often just divide the weight matrix element-wise by the square root of the fan-in. If we want to be more precise, we want to set the standard deviation to be <code>gain / sqrt(fan_in)</code>.</p>
             <p>After implementing Kaiming initialization for W1, here are our losses. Note they are not all that different, but this initialization strategy is crucial for neural networks much deeper than ours:</p>
             <p>After Kaiming init for W1, we get roughly similar losses:</p>
             <pre><code>
@@ -263,7 +267,7 @@ val 2.106989622116089
             <h3>BatchNorm Layer:</h3>
             <p>Here is the paper: <a href="https://arxiv.org/pdf/1502.03167">Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift</a>.</p>
             <p>The BatchNorm Layer’s impact was that it made it possible to reliably train deep neural networks.</p>
-            <p>We have hidden states `hpreact`. We don't want them to be exactly 0, because if they are, then the “tanh” nonlinearity isn’t doing anything. But we also don't want to saturate the tanh (all values being 1 or -1), otherwise the neuron isn’t learning. We want a roughly gaussian distribution with a mean of 0 and a standard deviation of 1, at least at initialization. The insight from the paper is to take the hidden states and make them roughly gaussian by subtracting the mean and dividing by the standard deviation. This normalization is perfectly differentiable.</p>
+            <p>We have hidden states <code>hpreact</code>. We don't want them to be exactly 0, because if they are, then the “tanh” nonlinearity isn’t doing anything. But we also don't want to saturate the tanh (all values being 1 or -1), otherwise the neuron isn’t learning. We want a roughly gaussian distribution with a mean of 0 and a standard deviation of 1, at least at initialization. The insight from the paper is to take the hidden states and make them roughly gaussian by subtracting the mean and dividing by the standard deviation. This normalization is perfectly differentiable.</p>
             <p>From the paper, here is the formula for batch normalization:</p>
             <img src="../images/batchnorm/image10.png" alt="Batch normalization process" class="blog-post-image">
             <p>In code, we can implement this with:</p>
@@ -292,7 +296,7 @@ with torch.no_grad():
             <pre><code>
 hpreact = bngain * (hpreact - bnmean) / bnstd + bnbias
             </code></pre>
-            <p>Even with this solution, no one wants to estimate this `bnmean` and `bnbias` as a second step of neural network training. No one wants to do a training loop, and then another loop for calculating the `bnmean` and `bnstd`! Instead, we can estimate this in a running manner. This will give us a rough estimation of the `bnmean` and `bnstd`.</p>
+            <p>Even with this solution, no one wants to estimate this <code>bnmean</code> and <code>bnbias</code> as a second step of neural network training. No one wants to do a training loop, and then another loop for calculating the <code>bnmean</code> and <code>bnstd</code>! Instead, we can estimate this in a running manner. This will give us a rough estimation of the <code>bnmean</code> and <code>bnstd</code>.</p>
             <p>Here is what the batch norm section of our forward pass looks like:</p>
             <pre><code>
 # BatchNorm layer
@@ -322,8 +326,8 @@ with torch.no_grad():
     bnstd_running = 0.999 * bnstd_running + 0.001 * bnstdi
 # -------------------------------------------------------------
             </code></pre>
-            <p>We don't need `b1` anymore, because when we add `b1` to `hpreact`, it gets subtracted when we calculate `bnmeani`. We want to remove this redundant parameter. `bnbias` is now in charge of biasing the hidden layer.</p>
-            <p>Change the `hpreact` code to:</p>
+            <p>We don't need <code>b1</code> anymore, because when we add <code>b1</code> to <code>hpreact</code>, it gets subtracted when we calculate <code>bnmeani</code>. We want to remove this redundant parameter. <code>bnbias</code> is now in charge of biasing the hidden layer.</p>
+            <p>Change the <code>hpreact</code> code to:</p>
             <pre><code>
 hpreact = embcat @ W1
             </code></pre>
@@ -335,7 +339,7 @@ hpreact = embcat @ W1
 train 2.0668270587921143
 val 2.104844808578491
             </code></pre>
-            <p>Here's the running estimate of `bnmean` and `bnstd` without the second stage calculation:</p>
+            <p>Here's the running estimate of <code>bnmean</code> and <code>bnstd</code> without the second stage calculation:</p>
             <pre><code>
 train 2.06659197807312
 val 2.1050572395324707
