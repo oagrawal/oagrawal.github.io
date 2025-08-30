@@ -166,6 +166,64 @@
                     </div>
                 </div>
             </div>
+
+            <div class="project-card">
+                <img src="./images/ddp.png" alt="DDP Training Project" class="project-img">
+                <div class="project-info">
+                    <div class="project-title-container">
+                        <h3>DDP Training</h3>
+                        <a href="https://github.com/oagrawal/ddp" target="_blank" rel="noopener noreferrer" class="project-link">
+                            <i class="fas fa-external-link-alt"></i>
+                        </a>
+                    </div>
+                    <p>Implemented Distributed Data Parallel training of VGG11 model on CIFAR-10 dataset using AWS SageMaker, analyzing scaling performance across multiple GPUs to balance parallelism vs. communication overhead in gradient synchronization</p>
+                    <div class="tags">
+                        <span>PyTorch</span>
+                        <span>AWS SageMaker</span>
+                        <span>DistributedDataParallel</span>
+                        <span>NCCL</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <img src="./images/lora.png" alt="LoRA Parameter-Efficient Fine-Tuning Project" class="project-img">
+                <div class="project-info">
+                    <div class="project-title-container">
+                        <h3>LoRA Parameter-Efficient Fine-Tuning</h3>
+                        <a href="https://github.com/oagrawal/lora" target="_blank" rel="noopener noreferrer" class="project-link">
+                            <i class="fas fa-external-link-alt"></i>
+                        </a>
+                    </div>
+                    <p>Applied LoRA for parameter-efficient fine-tuning of TinyLlama model on the guanaco dataset by injecting LoRA adapter modules into MLP linear layers, testing how training latency was affected by LoRA rank and module size</p>
+                    <div class="tags">
+                        <span>PyTorch</span>
+                        <span>PEFT</span>
+                        <span>Transformers</span>
+                        <span>BitsAndBytes</span>
+                        <span>TRL</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <img src="./images/awq.png" alt="Activation-Aware Weight Quantization Project" class="project-img">
+                <div class="project-info">
+                    <div class="project-title-container">
+                        <h3>Activation-Aware Weight Quantization</h3>
+                        <a href="https://github.com/oagrawal/awq" target="_blank" rel="noopener noreferrer" class="project-link">
+                            <i class="fas fa-external-link-alt"></i>
+                        </a>
+                    </div>
+                    <p>Quantized facebook/opt-1.3b model to 3-bits while preserving performance by protecting top 1% of salient weights through hardware-friendly scaling approach rather than mixed-precision, with ablation study revealing optimal scaling factors</p>
+                    <div class="tags">
+                        <span>PyTorch</span>
+                        <span>Transformers</span>
+                        <span>Accelerate</span>
+                        <span>Datasets</span>
+                    </div>
+                </div>
+            </div>
             
             <div class="project-card">
                 <img src="./images/gitagpt_demo.jpg" alt="Bhagavad-GPT Project" class="project-img">
