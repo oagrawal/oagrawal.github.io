@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Om Agrawal - Portfolio</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+<body id="top">
+
+    <header class="header">
+        <div class="navbar">
+            <h1 class="logo"><a href="#top">Om Agrawal</a></h1>
+            <nav class="nav-links">
+                <ul>
+                    <li><a href="#top">About Me</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#experience">Experience</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                </ul>
+            </nav>
+            <div class="hamburger">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <div class="profile">
+        <img src="profile.jpg" alt="Om Agrawal" class="profile-pic">
+        <h1>Hey, I'm Om</h1>
+        <p>I'm a CS student at UT Austin, passionate about building solutions to real problems.</p>
+        <p>Here are some <a href="blog.html">notes to myself</a>.</p>
+
+        <div class="social-links">
+            <a href="https://www.linkedin.com/in/omagr" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                <i class="fab fa-linkedin"></i>
+            </a>
+            <a href="https://github.com/oagrawal" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                <i class="fab fa-github"></i>
+            </a>
+            <a href="mailto:omagrawal@utexas.edu" aria-label="Email">
+                <i class="fas fa-envelope"></i>
+            </a>
+        </div>
+    </div>
+
+
+    
+
+    <section id="projects" class="section">
+        <h2>Projects</h2>
+        <div class="project-grid">
+
+            <div class="project-card">
+                <img src="./images/arbor.png" alt="Arbor Project" class="project-img arbor-img">
+                <div class="project-info">
+                    <div class="project-title-container">
+                        <h3>Arbor</h3>
+                        <div class="project-links">
+                            <a href="https://drive.google.com/file/d/1YAegNSuuAClfpptfpTM3fcxtoVw4rqgN/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="project-link" title="Research Paper">
+                                <i class="fas fa-file-alt"></i>
+                            </a>
+                            <a href="https://github.com/oagrawal/Arbor_MCP" target="_blank" rel="noopener noreferrer" class="project-link" title="MCP Server">
+                                <i class="fab fa-github"></i>
+                            </a>
+                            <a href="https://github.com/batyr0601/mini-swe-agent" target="_blank" rel="noopener noreferrer" class="project-link" title="Mini SWE Agent">
+                                <i class="fab fa-github"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <a href="https://drive.google.com/file/d/1YAegNSuuAClfpptfpTM3fcxtoVw4rqgN/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="award-badge">📄 Access the paper here</a>
+                    <p>A Git-like chat session management tool for coding agents. Implementation available as an <a href="https://github.com/oagrawal/Arbor_MCP" target="_blank" rel="noopener noreferrer">open-source MCP server</a>, with a <a href="https://github.com/batyr0601/mini-swe-agent" target="_blank" rel="noopener noreferrer">modified mini-swe-agent integration</a> for benchmarking.</p>
+                    <div class="tags">
+                        <span>Python</span>
+                        <span>SWE-Agent</span>
+                        <span>MCP</span>
+                        <span>Coding Agents</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <img src="./images/nn.png" alt="micrograd Project" class="project-img">
+                <div class="project-info">
+                    <div class="project-title-container">
+                        <h3> Micrograd </h3>
+                        <a href="https://github.com/oagrawal/micrograd" target="_blank" rel="noopener noreferrer" class="project-link">
+                            <i class="fas fa-external-link-alt"></i>
+                        </a>
+                    </div>
+                    <p>Developed an Autograd engine implementing backpropagation (reverse-mode autodiff) over dynamically built DAGs forscalar operations, and built a PyTorch-style neural network library atop Micrograd</p>
+                    <div class="tags">
+                        <span>Python</span>
+                        <span>Jupyter</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <img src="./images/cornocopia.png" alt="Cornucopia Smart Fridge System" class="project-img">
+                <div class="project-info">
+                    <div class="project-title-container">
+                        <h3>Cornucopia</h3>
+                        <a href="https://github.com/oagrawal/Cornucopia" target="_blank" rel="noopener noreferrer" class="project-link">
+                            <i class="fas fa-external-link-alt"></i>
+                        </a>
+                    </div>
+                    <div class="award-badge">1st place + Best Use of GenAI at IEEE UT's 2025 Techathon</div>
+                    <p>AI-powered system that tracks fridge inventory using computer vision, reduces food waste, and suggests recipes</p>
+                    <div class="tags">
+                        <span>Python</span>
+                        <span>Gemini</span>
+                        <span>HTML</span>
+                        <span>CSS</span>
+                        <span>Javascript</span>
+                        <span>Node.js</span>
+                        <span>PostgreSQL</span>
+                        <span>ESP32</span>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="project-card">
+                <img src="./images/webserver.png" alt="Multithreaded Lock-Free Web Server" class="project-img">
+                <div class="project-info">
+                    <div class="project-title-container"> <h3>Multithreaded Lock-Free Web Server</h3>
+                        <a href="https://github.com/oagrawal/webserver/tree/main" target="_blank" rel="noopener noreferrer" class="project-link">
+                            <i class="fas fa-external-link-alt"></i>  </a>
+                    </div>
+                    <p> Multithreaded Lock-Free Web Server in Rust </p>
+                    <div class="tags">
+                        <span>Rust</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <img src="./images/MPI.png" alt="Barnes-Hut Algorithm" class="project-img">
+                <div class="project-info">
+                    <div class="project-title-container"> <h3>Barnes-Hut</h3>
+                        <a href="https://omagrawal.tech/Barnes-Hut/" target="_blank" rel="noopener noreferrer" class="project-link">
+                            <i class="fas fa-external-link-alt"></i>  </a>
+                    </div>
+                    <p> Efficient N-body Simulation using the Barnes-Hut Algorithm </p>
+                    <div class="tags">
+                        <span>C++</span>
+                        <span>MPI</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <img src="./images/2pc.png" alt="2-Phase Commit in Rust" class="project-img">
+                <div class="project-info">
+                    <div class="project-title-container"> <h3>2-Phase Commit in Rust</h3>
+                        <a href="https://omagrawal.tech/Rust_2PC/" target="_blank" rel="noopener noreferrer" class="project-link">
+                            <i class="fas fa-external-link-alt"></i>  </a>
+                    </div>
+                    <p> Implemented a 2-Phase Commit Simulation in Rust </p>
+                    <div class="tags">
+                        <span>Rust</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <img src="./images/kmeans.png" alt="Kmeans on GPU" class="project-img">
+                <div class="project-info">
+                    <div class="project-title-container"> <h3>Kmeans on GPU</h3>
+                        <a href="https://omagrawal.tech/Kmeans_GPU/" target="_blank" rel="noopener noreferrer" class="project-link">
+                            <i class="fas fa-external-link-alt"></i>  </a>
+                    </div>
+                    <p> GPU Accelerated K-means Clustering Algorithm </p>
+                    <div class="tags">
+                        <span>C++</span>
+                        <span>CUDA</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <img src="./images/BST.png" alt="BST Lightning" class="project-img">
+                <div class="project-info">
+                    <div class="project-title-container"> <h3>BST Lightning</h3>
+                        <a href="https://omagrawal.tech/BST_equivalences/" target="_blank" rel="noopener noreferrer" class="project-link">
+                            <i class="fas fa-external-link-alt"></i>  </a>
+                    </div>
+                    <p>Engineered a high-performance, multithreaded algorithm for identifying equivalent Binary Search Trees</p>
+                    <div class="tags">
+                        <span>Go</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <img src="./images/ddp.png" alt="DDP Training Project" class="project-img">
+                <div class="project-info">
+                    <div class="project-title-container">
+                        <h3>DDP Training</h3>
+                        <a href="https://github.com/oagrawal/ddp" target="_blank" rel="noopener noreferrer" class="project-link">
+                            <i class="fas fa-external-link-alt"></i>
+                        </a>
+                    </div>
+                    <p>Implemented Distributed Data Parallel training of VGG11 model on CIFAR-10 dataset using AWS SageMaker, analyzing scaling performance across multiple GPUs to balance parallelism vs. communication overhead in gradient synchronization</p>
+                    <div class="tags">
+                        <span>PyTorch</span>
+                        <span>AWS SageMaker</span>
+                        <span>DistributedDataParallel</span>
+                        <span>NCCL</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <img src="./images/lora.png" alt="LoRA Parameter-Efficient Fine-Tuning Project" class="project-img">
+                <div class="project-info">
+                    <div class="project-title-container">
+                        <h3>LoRA Parameter-Efficient Fine-Tuning</h3>
+                        <a href="https://github.com/oagrawal/lora" target="_blank" rel="noopener noreferrer" class="project-link">
+                            <i class="fas fa-external-link-alt"></i>
+                        </a>
+                    </div>
+                    <p>Applied LoRA for parameter-efficient fine-tuning of TinyLlama model on the guanaco dataset by injecting LoRA adapter modules into MLP linear layers, testing how training latency was affected by LoRA rank and module size</p>
+                    <div class="tags">
+                        <span>PyTorch</span>
+                        <span>PEFT</span>
+                        <span>Transformers</span>
+                        <span>BitsAndBytes</span>
+                        <span>TRL</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <img src="./images/awq.png" alt="Activation-Aware Weight Quantization Project" class="project-img">
+                <div class="project-info">
+                    <div class="project-title-container">
+                        <h3>Activation-Aware Weight Quantization</h3>
+                        <a href="https://github.com/oagrawal/awq" target="_blank" rel="noopener noreferrer" class="project-link">
+                            <i class="fas fa-external-link-alt"></i>
+                        </a>
+                    </div>
+                    <p>Quantized facebook/opt-1.3b model to 3-bits while preserving performance by protecting top 1% of salient weights through hardware-friendly scaling approach rather than mixed-precision, with ablation study revealing optimal scaling factors</p>
+                    <div class="tags">
+                        <span>PyTorch</span>
+                        <span>Transformers</span>
+                        <span>Accelerate</span>
+                        <span>Datasets</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="project-card">
+                <img src="./images/gitagpt_demo.jpg" alt="Bhagavad-GPT Project" class="project-img">
+                <div class="project-info">
+                    <div class="project-title-container"> <h3>Bhagavad-GPT</h3>
+                        <a href="https://github.com/oagrawal/Bhagavad-GPT" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="GitHub">
+                            <i class="fas fa-external-link-alt"></i>  </a>
+                    </div>
+                    <p>Implemented a customized RAG model centered on the "Bhagavad Gita," optimizing output by referencing an authoritative knowledge base.</p>
+                    <div class="tags">
+                        <span>Python</span>
+                        <span>Langchain</span>
+                        <span>OpenAI API</span>
+                        <span>Flask</span>
+                        <span>Pinecone</span>
+                    </div>
+                </div>
+            </div>
+
+
+        </div>
+    </section>
+
+
+
+
+
+    <section id="experience" class="section">
+        <h2>Experience</h2>
+
+        <div class="experience-card">
+            <img src="./images/Anduril.png" alt="Anduril logo" class="experience-icon">
+            <div class="experience-info">
+                <h3>Anduril</h3>
+                <div class="experience-details">
+                    <span class="role">Incoming Software Engineering Intern</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="experience-card">
+            <img src="./images/UT-logo.png" alt="" class="experience-icon">
+            <div class="experience-info">
+                <h3>UT Networked Systems Research Group</h3>
+                <div class="experience-details">
+                    <span class="role">Student Researcher</span>
+                </div>
+                <ul class="experience-bullets">
+                    <li>Designing a caching mechanism to speed up inference for video generation diffusion models.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="experience-card">
+            <img src="./images/foreflight.png" alt="ForeFlight logo" class="experience-icon">
+            <div class="experience-info">
+                <h3>ForeFlight</h3>
+                <div class="experience-details">
+                    <span class="role">Software Engineering Intern</span>
+                </div>
+                <ul class="experience-bullets">
+                    <li>Engineering a multithreaded Rust-based UDP client to implement a unified networking protocol for the ForeFlight app to
+                        standardize communication across ~50 hardware devices, replacing disparate protocols with a single, scalable solution</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="experience-card">
+            <img src="./images/faa_seal.png" alt="FAA Logo" class="experience-icon">
+            <div class="experience-info">
+                <h3>Federal Aviation Administration</h3>
+                <div class="experience-details">
+                    <span class="role">Intern, Office of Senior Technical Experts</span>
+                </div>
+                <ul class="experience-bullets">
+                    <li>Developed an algorithm using position and time calculations from 50 million datapoints of Authoritative FAA ADS-B data to detect aircraft GPS location "jumps"</li>
+                    <li>Engineered an application displaying geographic flight track data with detected jumps using our "Jump" algorithm, Kepler.gl, and Streamlit</li>
+                    <li>Worked directly under the FAA's Chief Scientific Technical Advisor for Satellite Navigation Systems and collaborated with Stanford/Virginia Tech researchers</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="experience-card">
+            <img src="./images/UT-logo.png" alt="UT Austin Logo" class="experience-icon">
+            <div class="experience-info">
+                <h3>UT Austin Computer Science</h3>
+                <div class="experience-details">
+                    <span class="role">Undergraduate Course Assistant, Discrete Mathematics</span>
+                </div>
+                <ul class="experience-bullets">
+                    <li>Helped students with topics including Proposition Logic, Proof Techniques, Graph Theory, and Asymptotic Notation</li>
+                    <li>Conducted discussion sections, created practice questions, and graded assignments/exams</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        &copy; 2025 Om Agrawal. All rights reserved.
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

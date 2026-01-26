@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bigram Language Model - Blog</title>
+    <link rel="stylesheet" href="../styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+<body>
+    <header class="header">
+        <div class="navbar">
+            <h1 class="logo"><a href="../index.html">Om Agrawal</a></h1>
+            <nav class="nav-links">
+                <ul>
+                    <li><a href="../index.html#top">About Me</a></li>
+                    <li><a href="../index.html#projects">Projects</a></li>
+                    <li><a href="../index.html#experience">Experience</a></li>
+                    <li><a href="../blog.html">Blog</a></li>
+                </ul>
+            </nav>
+            <div class="hamburger">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+    <section class="section blog-post">
+
+        <h2>Bigram Character-Level Language Model</h2>
+        <span class="blog-date">July 4, 2025</span>
+        <article>
+            <p>Today, we will build a bigram character-level language model. Bigram models involve pairs of tokens—or in our case, pairs of characters. For example, in the word “Emma,” we can create the following bigrams:</p>
+            <ul>
+                <li>E -> m</li>
+                <li>m -> m</li>
+                <li>m -> a</li>
+            </ul>
+            <p>In other words, we want to train a language model so that if we feed it the character 'e,' it should predict 'm' with a high probability. If "emma" is in the training data, the model should learn to predict 'm' after 'e' with high confidence.</p>
+            <p>As the name implies, character-level language models operate on characters rather than words or tokens. We will train our model on a dataset of names, like "Emma." We will explore two different paradigms to build this model: the first calculates probabilities based on character frequencies in the training set, and the second uses a neural network, optimizing its weights with gradient descent.</p>
+
+            <h3>Approach 1: Frequency Counting</h3>
+            <p>Let's start with the first approach. We'll take a list of names and break each one into bigrams. For example, the name "emma" becomes:</p>
+            <ul>
+                <li>. -> e</li>
+                <li>e -> m</li>
+                <li>m -> m</li>
+                <li>m -> a</li>
+                <li>a -> .</li>
+            </ul>
+            <p>Notice the special character <code>.</code>, which represents the start and end of a name. When we sample from our model later, it will signal that a name is complete by generating this <code>.</code> character.</p>
+            <p>Using this training set, we will create a 27x27 tensor. The first dimension (rows) will represent the first character in a bigram, and the second dimension (columns) will represent the second character. We "train" this simple model by iterating through our bigrams and incrementing the count in the corresponding cell. For example, for the bigram E -> m, we would increment the count in the cell at the 'e-th' row and 'm-th' column.</p>
+            <p>Here’s what the training looks like:</p>
+<pre><code>import torch
+
+# Assumes 'words' is a list of names
+N = torch.zeros((27, 27), dtype=torch.int32)
+
+chars = sorted(list(set(''.join(words))))
+stoi = {c:i+1 for i, c in enumerate(chars)}
+stoi['.'] = 0
+itos = {i: c for c, i in stoi.items()}
+
+for w in words:
+    chs = ['.'] + list(w) + ['.']
+    for c1, c2 in zip(chs, chs[1:]):
+        ix1 = stoi[c1]
+        ix2 = stoi[c2]
+        N[ix1, ix2] += 1</code></pre>
+
+            <h4>Sampling</h4>
+            <p>How do we use this model to generate new names? This process is called sampling. We convert the count matrix N into a probability matrix P by normalizing each row so it sums to 1. Then we can sample from the probability distributions to generate new character sequences.</p>
+            <p>Here’s the code to sample from this simple model:</p>
+<pre><code>P = N.float()
+P /= P.sum(1, keepdims=True)
+
+g = torch.Generator().manual_seed(1010)
+
+for i in range(20):
+    out = []
+    ix = 0
+    while True:
+        p = P[ix]
+        ix = torch.multinomial(p, num_samples=1, replacement=True, generator=g).item()
+        out.append(itos[ix])
+        if ix == 0:
+            break
+    print(''.join(out))</code></pre>
+            <p>Here are some names sampled from the trained model:</p>
+            <pre><code>sovalbiarerendrit.
+ca.
+son.
+vulue.
+kelorarropra.
+msli.</code></pre>
+            <p>While these results aren't perfect, the names are more plausible than sequences of randomly selected characters:</p>
+            <pre><code>snvflbpxgsxesdtxp.
+vr.
+sqqnvxxuevptzocarrupgroyslhmgskkobzijlltztbpkgadfhrtdduiuctinsxrqp.
+pjza.</code></pre>
+
+            <h4>Evaluation</h4>
+            <p>Now, let's evaluate our model. We will use the average negative log likelihood (NLL) as our loss function. Let's break this down:</p>
+            <ul>
+                <li><b>Likelihood:</b> The product of the probabilities assigned to the correct next character for all bigrams in the dataset.</li>
+                <li><b>Log Likelihood:</b> Since probabilities are between 0 and 1, their product becomes very small. Taking the logarithm converts this product into a more manageable sum. The log of a number between 0 and 1 is negative.</li>
+                <li><b>Negative Log Likelihood:</b> We want a loss function where lower values are better. By taking the negative of the log-likelihood, we get a positive value that we want to minimize.</li>
+                <li><b>Average NLL:</b> Finally, we average this loss across all the training examples.</li>
+            </ul>
+            <p>Here is the code for finding the average negative log likelihood:</p>
+<pre><code>log_likelihood = 0.0
+n = 0
+for w in words:
+    chs = ['.'] + list(w) + ['.']
+    for c1, c2 in zip(chs, chs[1:]):
+        ix1 = stoi[c1]
+        ix2 = stoi[c2]
+        prob = P[ix1, ix2]
+        logprob = torch.log(prob)
+        log_likelihood += logprob
+        n += 1
+
+print(f"{log_likelihood=}")
+nll = -log_likelihood
+print(f"{nll=}")
+print(f"Average NLL: {nll/n}")</code></pre>
+            <pre><code>log_likelihood=tensor(-559951.5625)
+nll=tensor(559951.5625)
+Average NLL: 2.4543561935424805</code></pre>
+
+            <h4>Model Smoothing</h4>
+            <p>One more improvement: what happens if our model encounters a bigram it has never seen before, like "nq"? The count would be 0, leading to a probability of 0. The log of 0 is negative infinity, which makes our loss infinite. An infinite loss is highly undesirable. We shouldn't assign an impossible probability just because a bigram wasn't in our training data.</p>
+            <p>To solve this, we can apply model smoothing. A simple technique is to add 1 to every count in our N matrix before calculating probabilities. This ensures that no bigram has a zero probability, preventing an infinite loss.</p>
+
+            <h3>Approach 2: The Neural Network</h3>
+            <p>Now, let's move to the second approach. We will frame our bigram character-level language model as a neural network and see that we end up with a very similar result.</p>
+
+            <h4>Data Preparation</h4>
+            <p>Our inputs (xs) and outputs (ys) are pairs of character indices. For "emma," the data is:</p>
+            <pre><code># Bigrams for 'emma': .e, em, mm, ma, a.
+xs = tensor([ 0,  5, 13, 13,  1])
+ys = tensor([ 5, 13, 13,  1,  0])</code></pre>
+
+            <h4>One-Hot Encoding</h4>
+            <p>Can we simply feed these integer indices into a neural network? This approach is problematic. Neural networks work through mathematical operations, and feeding raw integer indices would imply an ordinal relationship between characters that doesn't exist (e.g., that 'z' is somehow "larger" than 'a').</p>
+            <p>Therefore, we use one-hot encoding. To feed a character into the network, we create a vector of 27 zeros and place a 1 at the position of that character's index. The output of our network will also be a layer of 27 neurons, where each neuron's activation represents the likelihood of the corresponding character being next.</p>
+            <p>This is how we one-hot encode the inputs:</p>
+<pre><code>import torch.nn.functional as F
+xenc = F.one_hot(xs, num_classes=27).float()</code></pre>
+
+            <h4>The Neural Network Model</h4>
+            <p>For this simple network, we'll use a single fully connected linear layer with no non-linearities or biases. This is a simple model, but it's a great starting point.</p>
+            <p>The forward pass is a matrix multiplication:</p>
+<pre><code># A 27x27 weight matrix for a layer of 27 neurons
+W = torch.randn((27, 27))
+logits = xenc @ W # Shape: [5, 27] for our 5 examples</code></pre>
+            <p>The output, <code>logits</code>, contains log-counts. To convert these to probabilities:</p>
+            <ul>
+                <li>Exponentiate the logits to get positive "counts."</li>
+                <li>Normalize these counts by dividing each row by its sum, so each row represents a probability distribution.</li>
+            </ul>
+
+            <h4>Training with Gradient Descent</h4>
+            <p>The initial, untrained model has a high loss of around 3.77. We can train it by using gradient-based optimization to tweak the weights W and minimize the average negative log likelihood.</p>
+            <p>Here’s the training loop:</p>
+<pre><code># Create the full dataset
+xs, ys = [], []
+for w in words:
+  chs = ['.'] + list(w) + ['.']
+  for ch1, ch2 in zip(chs, chs[1:]):
+    ix1 = stoi[ch1]
+    ix2 = stoi[ch2]
+    xs.append(ix1)
+    ys.append(ix2)
+xs = torch.tensor(xs)
+ys = torch.tensor(ys)
+num = xs.nelement()
+
+# Initialize the 'network' weights
+g = torch.Generator().manual_seed(2147483647)
+W = torch.randn((27, 27), generator=g, requires_grad=True)
+
+# Gradient descent
+for k in range(100):
+  
+  # Forward pass
+  xenc = F.one_hot(xs, num_classes=27).float()
+  logits = xenc @ W
+  counts = logits.exp()
+  probs = counts / counts.sum(1, keepdims=True)
+  loss = -probs[torch.arange(num), ys].log().mean() + 0.01*(W**2).mean() # NLL Loss + Regularization
+  
+  # Backward pass
+  W.grad = None
+  loss.backward()
+  
+  # Update weights
+  W.data += -50 * W.grad</code></pre>
+
+            <h3>Notes on the Neural Network</h3>
+            <h4>Regularization as Smoothing</h4>
+            <p>The <code>0.01*(W**2).mean()</code> term in our loss function is a regularization term. It incentivizes the weights to stay close to zero, which makes the model's probability distributions smoother. This is the neural network's equivalent of the additive smoothing we performed in the first approach.</p>
+
+            <h4>Model Equivalence</h4>
+            <p>When we perform the matrix multiplication <code>xenc @ W</code>, where <code>xenc</code> is a one-hot encoded vector, the operation is equivalent to simply selecting a row from the <code>W</code> matrix. Each row in <code>W</code>, therefore, contains the logits for the next character. This should sound familiar! The weight matrix <code>W</code> is functionally equivalent to our log-count matrix from the first approach. In fact, <code>W.exp()</code> is equivalent to our count matrix <code>N</code>.</p>
+            <p>And that's how we can use two different methods—explicit frequency counting and gradient-based optimization—to create two equivalent bigram character-level language models.</p>
+        </article>
+        <a href="../blog.html" class="back-link">&larr; Back to Blog</a>
+    </section>
+    <footer class="footer">
+        &copy; 2025 Om Agrawal. All rights reserved.
+    </footer>
+    <script src="../script.js"></script>
+</body>
+</html>
