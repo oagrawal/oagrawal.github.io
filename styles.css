@@ -313,11 +313,12 @@ body {
 }
 
 .blog-post pre {
-    background: #f6f8fa;
+    background: #ffffff;
     border-radius: 6px;
     padding: 16px;
     overflow-x: auto;
     margin: 1.5em 0;
+    border: 1px solid #e8e8e8;
 }
 
 .blog-post-image {
