@@ -284,6 +284,8 @@ out.shape  # torch.Size([4, 8, 16])</code></pre>
             <p>So, how could we train a model like ChatGPT ourselves, based on what we've learned? The process involves two main stages: **Pre-training** and **Fine-tuning**.</p>
             <p>The pre-training phase is what we've just done. We feed massive amounts of text into a decoder-only transformer block and train it to predict the next token. This results in a model that is good at completing documents—essentially, a very sophisticated "babbler." The primary difference between our model and something like GPT-3 lies in the scale. We trained a 10 million parameter model on about 300,000 tokens on a single GPU. GPT-3 has 175 billion parameters and was trained on 300 billion tokens. Architecturally, the models are very similar, but the sheer scale of the data, model size, and computational resources required for GPT-3 presents immense infrastructure challenges.</p>
             <p>After pre-training, the model is a document completer, not a conversational chatbot. To create a chatbot and align it with human preferences, a three-stage fine-tuning process is used. First, the model is fine-tuned on a dataset of question-and-answer examples. Second, human labelers rank different model responses to the same prompt, and this ranking data is used to train a separate "reward model." Finally, this reward model is used to further fine-tune the language model using a reinforcement learning algorithm called Proximal Policy Optimization (PPO). This entire fine-tuning stage is crucial for creating a helpful and harmless AI assistant.</p>
+
+            <p>Thanks a lot to Andrej Karpathy!</p>
         </article>
         <a href="../blog.html" class="back-link">&larr; Back to Blog</a>
     </section>
