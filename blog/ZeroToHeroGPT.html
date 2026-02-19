@@ -246,7 +246,7 @@ out.shape  # torch.Size([4, 8, 16])</code></pre>
 
             <p>When we look at the self attention block from the paper, we see that there are some similarities between what we've implemented so far and what the paper describes – we have the token embeddings, the position embeddings, the multi head attention. But there are some differences as well – we don't have the multi head attention that combines information from the encoder to put in the decoder (that is for encoder-decoder architectures – we aren't building that here, we are trying to build a decoder-only network for text generation). Also we see that before the final linear layer that maps our embedding dimension to the vocab size, inside of each attention block after the multi head self attention block there is a feed forward block – we will implement this feed forward network.</p>
 
-            <img src="../images/gpt/Transformer.png" alt="Transformer architecture with feed forward network" class="blog-post-image">
+            <img src="../images/gpt/Transformer.png" alt="Transformer architecture with feed forward network" class="blog-post-image" style="width: 50%;">
 
             <p>Why do we need this feed forward network? What is the intuition behind this feed forward network? The intuition is the tokens have communicated amongst each other via the multi head self attention, but each token hasn't gotten enough time to think about the information it's received. Once we implement this into our codebase our validation loss drops even more (not by much but still an improvement).</p>
 
