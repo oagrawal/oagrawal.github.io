@@ -30,7 +30,7 @@
         <h2>Bigram Character-Level Language Model</h2>
         <span class="blog-date">July 4, 2025</span>
         <article>
-            <p>Today, we will build a bigram character-level language model. Bigram models involve pairs of tokens—or in our case, pairs of characters. For example, in the word “Emma,” we can create the following bigrams:</p>
+            <p>Today, we will build a bigram character-level language model. Bigram models involve pairs of tokens-or in our case, pairs of characters. For example, in the word “Emma,” we can create the following bigrams:</p>
             <ul>
                 <li>E -> m</li>
                 <li>m -> m</li>
@@ -203,7 +203,7 @@ for k in range(100):
 
             <h4>Model Equivalence</h4>
             <p>When we perform the matrix multiplication <code>xenc @ W</code>, where <code>xenc</code> is a one-hot encoded vector, the operation is equivalent to simply selecting a row from the <code>W</code> matrix. Each row in <code>W</code>, therefore, contains the logits for the next character. This should sound familiar! The weight matrix <code>W</code> is functionally equivalent to our log-count matrix from the first approach. In fact, <code>W.exp()</code> is equivalent to our count matrix <code>N</code>.</p>
-            <p>And that's how we can use two different methods—explicit frequency counting and gradient-based optimization—to create two equivalent bigram character-level language models.</p>
+            <p>And that's how we can use two different methods-explicit frequency counting and gradient-based optimization-to create two equivalent bigram character-level language models.</p>
         </article>
         <a href="../blog.html" class="back-link">&larr; Back to Blog</a>
     </section>
