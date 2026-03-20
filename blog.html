@@ -17,7 +17,6 @@
                     <li><a href="index.html#top">About Me</a></li>
                     <li><a href="index.html#projects">Projects</a></li>
                     <li><a href="index.html#experience">Experience</a></li>
-                    <li><a href="blog.html">Blog</a></li>
                 </ul>
             </nav>
             <div class="hamburger">
@@ -27,10 +26,16 @@
     </header>
     <section class="section">
         <h2>Notes</h2>
+        <p class="blog-intro">
+            I've been fascinated by the emergent capabilities that appear as we scale generative models. It surprised me that a simple objective like next-word prediction can produce something that behaves like a world model, and I wanted to understand exactly how that happens at the implementation level. So I worked through Andrej Karpathy's Zero to Hero series, coding each lecture rather than just watching, and documented my progress in this technical blog.
+        </p>
+        <p class="blog-intro">
+            The blog builds the language model stack from first principles: an autograd engine, a bigram character-level model, an MLP, batch normalization, a WaveNet-inspired model, a character-level transformer, a BPE tokenizer, and finally GPT-2 pretrained on 4 A100 GPUs.
+        </p>
         <div class="blog-list">
             <div class="blog-card">
-                <h3><a href="blog/GPT2.html">Reproducing GPT-2</a></h3>
-                <p>Reproducing the 124M parameter GPT-2 model from scratch: architecture, weight loading, training pipeline, mixed precision, Flash Attention, DDP, and pretraining on FineWeb Edu.</p>
+                <h3><a href="blog/GPT2.html">Reproducing GPT-2 on 4 A100 GPUs</a></h3>
+                <p>Full reproduction of the 124M parameter GPT-2 model from scratch. Built the transformer class (blocks, MLP, causal multi-headed self-attention), loaded released weights to verify correctness, then reset and trained from scratch. Implemented bfloat16 mixed precision, torch.compile, FlashAttention (manual integration), power-of-two tensor sizing, cosine LR decay with linear warmup, selective weight decay, gradient accumulation for 0.5M-token batches, and DDP across 4 A100 GPUs. Trained on FineWeb-Edu 10B subset; evaluated on HellaSwag. Our final model beats the reference GPT-2 124M eval score.</p>
                 <span class="blog-date">March 20, 2026</span>
             </div>
             <div class="blog-card">
