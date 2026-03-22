@@ -33,7 +33,7 @@
 
             <p>For a sneak peek of the model we build, here is my chatting with the pretrained LLM:</p>
             <div style="display: flex; justify-content: center; margin: 1.5em 0;">
-                <video src="../images/gpt-2/recording.mp4" controls style="max-width: 100%; border-radius: 8px;"></video>
+                <video src="../images/gpt-2/recording_3ep.mp4" controls style="max-width: 100%; border-radius: 8px;"></video>
             </div>
 
             <h3>Starting from the End: Pretrained Weights</h3>
@@ -1209,6 +1209,48 @@ Max Hellaswag eval: 0.3017</code></pre>
             <p>Sample outputs show coherent (if sometimes odd) completions. The entire pretraining run takes roughly 4 hours on 4 A100s.</p>
 
             <img src="../images/gpt-2/image1.png" alt="Training summary and comparison with GPT-2" class="blog-post-image">
+
+            <p>After 19073 × 3 = 57,219 iterations of 2<sup>19</sup> tokens (for a total of ~30B tokens), here are some of the training and validation losses we get, as well as HellaSwag eval accuracy and sample outputs from the language model:</p>
+
+            <pre><code>step 57204 | loss: 2.963480 | lr 6.0000e-05 | norm: 0.5767 | dt: 871.15ms | tok/sec: 601832.53
+step 57205 | loss: 2.997211 | lr 6.0000e-05 | norm: 0.5838 | dt: 871.94ms | tok/sec: 601287.34
+step 57206 | loss: 2.974435 | lr 6.0000e-05 | norm: 0.5490 | dt: 874.14ms | tok/sec: 599774.78
+step 57207 | loss: 2.956100 | lr 6.0000e-05 | norm: 0.5608 | dt: 872.37ms | tok/sec: 600991.71
+step 57208 | loss: 2.999264 | lr 6.0000e-05 | norm: 0.5672 | dt: 872.11ms | tok/sec: 601168.66
+step 57209 | loss: 2.974712 | lr 6.0000e-05 | norm: 0.7113 | dt: 873.83ms | tok/sec: 599991.45
+step 57210 | loss: 3.003346 | lr 6.0000e-05 | norm: 0.5930 | dt: 873.00ms | tok/sec: 600560.70
+step 57211 | loss: 2.870562 | lr 6.0000e-05 | norm: 0.5637 | dt: 875.02ms | tok/sec: 599171.43
+step 57212 | loss: 2.954587 | lr 6.0000e-05 | norm: 0.7016 | dt: 872.06ms | tok/sec: 601206.95
+step 57213 | loss: 2.954141 | lr 6.0000e-05 | norm: 0.6494 | dt: 872.27ms | tok/sec: 601064.81
+step 57214 | loss: 2.966002 | lr 6.0000e-05 | norm: 0.6030 | dt: 873.81ms | tok/sec: 600002.91
+step 57215 | loss: 2.953562 | lr 6.0000e-05 | norm: 0.5414 | dt: 872.39ms | tok/sec: 600976.93
+step 57216 | loss: 2.923900 | lr 6.0000e-05 | norm: 0.5394 | dt: 871.67ms | tok/sec: 601472.53
+step 57217 | loss: 2.838975 | lr 6.0000e-05 | norm: 0.5862 | dt: 873.05ms | tok/sec: 600527.57
+validation loss: 2.9606
+HellaSwag accuracy: 3281/10042=0.3267
+rank 2 sample 0: Hello, I'm a language model, of course, if you need a word processor. If it doesn't exist yet, you can still use them. You
+rank 2 sample 1: Hello, I'm a language model, the language model that I'm going to translate into KODO for today. So, you know, let's see
+rank 2 sample 2: Hello, I'm a language model, so I don't need to have you define my model. You have this in mind. I mean, it's pretty
+rank 2 sample 3: Hello, I'm a language model, I use syntax to implement the language model and how are I building a language model, how we look for patterns and ways
+rank 3 sample 0: Hello, I'm a language model, and I'm not interested at all in using a class as a model, no matter what languages I create, how easy
+rank 3 sample 1: Hello, I'm a language model, and it has a lot of variables, but it's just a bunch of variables.
+So the question is is that
+rank 3 sample 2: Hello, I'm a language model, and you've tried what you call a module by heart, but it doesn't work. How cool is that it was
+rank 3 sample 3: Hello, I'm a language model, and most of them are right in the middle. So the languages you should be practicing right now are. I have a
+rank 1 sample 0: Hello, I'm a language model, just an author. I write programs: a code is a computer program. How do I do things? Well, I
+rank 1 sample 1: Hello, I'm a language model, you're going to be a real big star. What makes this programming language a language, you write a program and you
+rank 1 sample 2: Hello, I'm a language model, I talk in C++, and I'm a system model with the same compiler. I can talk about a single byte
+rank 1 sample 3: Hello, I'm a language model, and I'm using the GOTO button - I'm setting up a variable between the three operations that I'm going to
+rank 0 sample 0: Hello, I'm a language model, and I use a lot of programming languages out there. Languages like SQL, and I have a friend, who is just
+rank 0 sample 1: Hello, I'm a language model, so why do I care? Why should I bother. Language model is usually an important thing because language learning is a lot
+rank 0 sample 2: Hello, I'm a language model, so I will ask you question. If you do, please leave the questions in the comment section.
+I am always
+rank 0 sample 3: Hello, I'm a language model, not a teacher. I'm not a linguist, but I still like the learning that occurs when I learn new phrases
+step 57218 | loss: 2.878605 | lr 6.0000e-05 | norm: 0.5963 | dt: 21803.57ms | tok/sec: 24045.97</code></pre>
+
+            <p>Sample outputs are much more coherent now.</p>
+
+            <img src="../images/gpt-2/image7.png" alt="Training loss and HellaSwag eval at ~57K steps compared to GPT-2 and GPT-3 benchmarks" class="blog-post-image">
 
             <h3>Summary</h3>
             <p>Summary of all we've gone through: We were looking at the GPT 2 and GPT 3 papers. We learned how to set up these training runs. We wrote all the classes from scratch (e.g. CausalSelfAttention, etc.). We looked at the training and val losses, and the HellaSwag eval, and compared performance between our model and GPT 2 and GPT 3 performance. Thanks a lot to Andrej Karpathy!</p>
