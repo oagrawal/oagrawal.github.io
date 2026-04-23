@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Distributed Systems - Class Notes</title>
+    <link rel="stylesheet" href="../styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <style>
+        .notes-section {
+            margin-top: 2.5rem;
+        }
+        .notes-section h2 {
+            font-size: 1.6rem;
+            border-bottom: 2px solid #e5b93d;
+            padding-bottom: 0.4rem;
+            margin-bottom: 1.5rem;
+        }
+        .notes-section h3 {
+            font-size: 1.15rem;
+            margin-top: 1.8rem;
+            margin-bottom: 0.5rem;
+            color: #222;
+        }
+        .notes-section h4 {
+            font-size: 1rem;
+            margin-top: 1.2rem;
+            margin-bottom: 0.3rem;
+            color: #333;
+        }
+        .notes-section p {
+            line-height: 1.7;
+            margin-bottom: 0.6rem;
+        }
+        .notes-section ul {
+            padding-left: 1.4rem;
+            margin-bottom: 0.8rem;
+        }
+        .notes-section li {
+            line-height: 1.7;
+            margin-bottom: 0.2rem;
+        }
+        .star-note {
+            background: #fffbea;
+            border-left: 4px solid #e5b93d;
+            padding: 0.4rem 0.8rem;
+            margin: 0.6rem 0;
+            border-radius: 0 4px 4px 0;
+            font-size: 0.95rem;
+        }
+        .notes-divider {
+            border: none;
+            border-top: 1px solid #e8e8e8;
+            margin: 2rem 0;
+        }
+        .notes-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+            font-size: 0.95rem;
+        }
+        .notes-table th, .notes-table td {
+            border: 1px solid #ddd;
+            padding: 0.5rem 0.8rem;
+            text-align: left;
+        }
+        .notes-table th {
+            background: #f5f5f5;
+            font-weight: 600;
+        }
+        .notes-table tr:nth-child(even) td {
+            background: #fafafa;
+        }
+        .section-nav {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+        }
+        .section-nav a {
+            font-size: 0.85rem;
+            color: #555;
+            text-decoration: none;
+            border: 1px solid #ddd;
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+        }
+        .section-nav a:hover {
+            background: #f5f5f5;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="navbar">
+            <h1 class="logo"><a href="../index.html">Om Agrawal</a></h1>
+            <nav class="nav-links">
+                <ul>
+                    <li><a href="../index.html#top">About Me</a></li>
+                    <li><a href="../index.html#projects">Projects</a></li>
+                    <li><a href="../index.html#experience">Experience</a></li>
+                    <li><a href="../blog.html">ML Notes</a></li>
+                    <li><a href="../classes.html">Class Notes</a></li>
+                </ul>
+            </nav>
+            <div class="hamburger">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <section class="section blog-post">
+        <h2>Distributed Systems</h2>
+        <span class="blog-date">Spring 2026</span>
+
+        <article>
+            <p>Notes from Distributed Systems. Split into two sections: Kleppmann lecture notes covering the core theory, and paper reading notes covering the seminal systems papers.</p>
+
+            <div class="section-nav">
+                <a href="#kleppmann">Kleppmann Notes</a>
+                <a href="#papers">Paper Notes</a>
+            </div>
+
+            <!-- ===================== KLEPPMANN NOTES ===================== -->
+            <div class="notes-section" id="kleppmann">
+                <h2>Kleppmann Notes</h2>
+
+                <h3>1.1 Introduction to Distributed Systems</h3>
+                <p>No shared address space. Multiple devices communicate over network for one objective.</p>
+                <p><strong>Why distribute?</strong></p>
+                <ul>
+                    <li>Inherently distributed apps (e.g. messaging across the world)</li>
+                    <li>Better reliability — survive node failures</li>
+                    <li>Better perf — locality; solve bigger problems</li>
+                </ul>
+                <div class="star-note">★ <strong>Disadvantage:</strong> networks go down, processes crash → need fault tolerance</div>
+
+                <hr class="notes-divider">
+
+                <h3>1.2 Network Abstractions</h3>
+                <p>Model: node i → message m → node j. Real nets use different physical media.</p>
+                <ul>
+                    <li><strong>Latency</strong> (seconds) &amp; <strong>Bandwidth</strong> (bits/s) are the key properties</li>
+                    <li>Observe at message level (Charles) or packet level (Wireshark)</li>
+                </ul>
+
+                <hr class="notes-divider">
+
+                <h3>1.3 Remote Procedure Calls (RPC)</h3>
+                <p>RPC = local function call that runs on a remote machine. Goal: <strong>location transparency</strong>.</p>
+                <p><strong>Flow</strong></p>
+                <ul>
+                    <li>Client calls stub → stub marshals args into msg m1 → sent to server</li>
+                    <li>Server unmarshals → runs real fn → marshals result → sends m2 back</li>
+                    <li>Client stub unmarshals m2 → returns value as if local</li>
+                </ul>
+                <div class="star-note">★ Location transparency breaks with failures — remote calls can hang or silently lose results</div>
+                <p><strong>In practice</strong></p>
+                <ul>
+                    <li>Client–server: browser fetching web page</li>
+                    <li>Microservices / SOA: large app split into services on many nodes</li>
+                    <li>IDL (Interface Def. Lang) = language-agnostic type signatures → stubs for any lang</li>
+                    <li>RPC enables interoperability across languages</li>
+                </ul>
+
+                <hr class="notes-divider">
+
+                <h3>2.1 Two Generals Problem</h3>
+                <p>Two armies coordinate attack via messengers that may be captured. No guaranteed agreement over unreliable channel.</p>
+                <div class="star-note">★ No 'common knowledge' possible over unreliable channel — can never be 100% sure both sides agreed</div>
+                <ul>
+                    <li>Online shops work because credit-card charges are revocable (escape hatch), not because problem is solved</li>
+                </ul>
+
+                <hr class="notes-divider">
+
+                <h3>2.2 Byzantine Generals</h3>
+                <p>n generals, up to f traitors. Traitors send contradictory messages. Messages reliable; senders may lie.</p>
+                <ul>
+                    <li>Honest generals don't know who is a traitor; traitors know each other</li>
+                    <li><strong>Theorem:</strong> need ≥ 3f + 1 generals total to tolerate f traitors</li>
+                </ul>
+                <div class="star-note">★ Cryptography (digital signatures) helps — traitor can't forge a signature</div>
+
+                <hr class="notes-divider">
+
+                <h3>2.3 System Models</h3>
+                <p><strong>Network</strong></p>
+                <ul>
+                    <li><strong>Reliable</strong> — always arrives, in order (not realistic)</li>
+                    <li><strong>Fair-loss</strong> — may be lost, retry eventually gets through</li>
+                    <li><strong>Arbitrary</strong> — loss, duplicates, reorder, corruption; partitions possible</li>
+                </ul>
+                <p><strong>Node failure</strong></p>
+                <ul>
+                    <li><strong>Crash-stop</strong> — crashes, stays silent forever</li>
+                    <li><strong>Crash-recovery</strong> — crashes but may restart; in-memory state lost</li>
+                    <li><strong>Byzantine</strong> — any deviation from algorithm (hardest)</li>
+                </ul>
+                <p><strong>Timing</strong></p>
+                <ul>
+                    <li><strong>Synchronous</strong> — known bounds on delay &amp; processing</li>
+                    <li><strong>Partially synchronous</strong> — bounds exist but unknown, or sync after GST</li>
+                    <li><strong>Asynchronous</strong> — no timing guarantees</li>
+                </ul>
+                <p>Note: Pure synchrony unrealistic. Most systems assume partial synchrony.</p>
+
+                <hr class="notes-divider">
+
+                <h3>2.4 Fault Tolerance</h3>
+                <ul>
+                    <li><strong>Availability</strong> = uptime = fraction of time service runs correctly</li>
+                    <li><strong>SLO</strong> = availability goal; <strong>SLA</strong> = contract specifying SLO</li>
+                    <li><strong>Fault</strong> = one component misbehaves; <strong>Failure</strong> = whole system broken</li>
+                </ul>
+                <p><strong>Failure detectors</strong></p>
+                <ul>
+                    <li><strong>Perfect FD</strong> — never wrong. Only in synchronous systems</li>
+                    <li><strong>Via timeout</strong> — can't distinguish: crashed / slow / lost msg / delayed</li>
+                    <li><strong>Eventually perfect FD</strong> — may be wrong briefly, eventually correct. Works in partial sync</li>
+                </ul>
+
+                <hr class="notes-divider">
+
+                <h3>3.1 Physical Time &amp; 3.2 Clock Sync</h3>
+                <ul>
+                    <li><strong>Physical clock</strong> = counts real seconds (drifts without correction)</li>
+                    <li><strong>Logical clock</strong> = counts events (not real seconds)</li>
+                    <li><strong>NTP</strong> — periodic network sync; <strong>PTP</strong> — GPS-synced, higher precision</li>
+                    <li><strong>Monotone clock</strong> — only moves forward; safe for elapsed time</li>
+                    <li><strong>Time-of-day clock</strong> — can jump backward; not safe for intervals</li>
+                </ul>
+
+                <hr class="notes-divider">
+
+                <h3>3.3 / 4.1 Ordering &amp; Logical Time</h3>
+                <p>'Happens before' (→) lets us order events without perfect clocks.</p>
+                <p><strong>Lamport clocks</strong></p>
+                <ul>
+                    <li>Increment counter L on every event</li>
+                    <li>Attach L to every message sent</li>
+                    <li>On receive: L = max(own L, received L) + 1</li>
+                    <li>If a→b then L(a) &lt; L(b). Converse NOT guaranteed.</li>
+                </ul>
+                <p><strong>Vector clocks</strong></p>
+                <ul>
+                    <li>Each node keeps vector VC[n] (one entry per node)</li>
+                    <li>On send: increment own entry, attach whole vector</li>
+                    <li>On receive: element-wise max, then increment own entry</li>
+                    <li>VC(a) &lt; VC(b) iff a causally happened before b — complete causal order</li>
+                </ul>
+
+                <hr class="notes-divider">
+
+                <h3>4.2 Broadcast Protocols</h3>
+                <p>Broadcast = message to a group. Receiving ≠ delivering (hold until ordering satisfied).</p>
+                <p><strong>Hierarchy (weakest → strongest)</strong></p>
+                <ul>
+                    <li><strong>Best-effort</strong> — send, no retry on failure</li>
+                    <li><strong>Reliable</strong> — correct nodes eventually deliver if sender correct</li>
+                    <li><strong>FIFO</strong> — same-sender messages in send order</li>
+                    <li><strong>Causal</strong> — if A→B causally, all nodes deliver A before B</li>
+                    <li><strong>Total order</strong> — all nodes deliver all msgs in same order</li>
+                    <li><strong>FIFO-total order</strong> — FIFO + total order. Strongest; used for SMR</li>
+                </ul>
+
+                <hr class="notes-divider">
+
+                <h3>4.3 Algorithms</h3>
+                <ul>
+                    <li><strong>Eager reliable broadcast</strong> — rebroadcast on receipt → O(n²) msgs</li>
+                    <li><strong>Gossip</strong> — forward to random subset. Probabilistic, efficient</li>
+                </ul>
+
+                <hr class="notes-divider">
+
+                <h3>5.1 Replication</h3>
+                <p>Store same data on multiple nodes for availability &amp; fault tolerance.</p>
+                <p><strong>Idempotence</strong></p>
+                <ul>
+                    <li>f(f(x)) = f(x) — safe to retry. But f(g(f(x))) ≠ g(f(x)) in general</li>
+                </ul>
+                <p><strong>Retry semantics</strong></p>
+                <ul>
+                    <li><strong>At-most-once</strong> — no retry (may lose op)</li>
+                    <li><strong>At-least-once</strong> — retry until ACK (may apply twice)</li>
+                    <li><strong>Exactly-once</strong> — retry + server deduplication (hardest)</li>
+                </ul>
+                <p><strong>Concurrent writes</strong></p>
+                <ul>
+                    <li>Timestamps + tombstones — deleted items leave tombstone</li>
+                    <li><strong>Last Writer Wins (LWW)</strong> — highest timestamp survives</li>
+                    <li><strong>Multi-value register</strong> — keep all versions, app resolves conflict</li>
+                </ul>
+
+                <hr class="notes-divider">
+
+                <h3>5.2 Quorums</h3>
+                <p>Quorum = min nodes that must respond.</p>
+                <ul>
+                    <li><strong>Write quorum W:</strong> must write to ≥ W replicas</li>
+                    <li><strong>Read quorum R:</strong> must read from ≥ R replicas</li>
+                    <li>R + W &gt; N → overlap → read-after-write consistency</li>
+                    <li><strong>Read repair:</strong> client finds stale data → writes fresh data back to stale replicas</li>
+                </ul>
+
+                <hr class="notes-divider">
+
+                <h3>5.3 State Machine Replication</h3>
+                <p>Same initial state + same ops in same order → same state everywhere.</p>
+                <ul>
+                    <li>Use FIFO-total order broadcast to deliver every update to all replicas</li>
+                    <li><strong>Leader-based:</strong> single leader sequences &amp; broadcasts writes to followers</li>
+                </ul>
+                <p><strong>Weaker broadcast tradeoffs</strong></p>
+                <ul>
+                    <li>Causal OK if concurrent updates commute + deterministic</li>
+                    <li>Reliable OK if all updates commute + deterministic</li>
+                    <li>Best-effort OK if also idempotent + tolerate message loss</li>
+                </ul>
+
+                <hr class="notes-divider">
+
+                <h3>6.1 Consensus</h3>
+                <p>Several nodes agree on one value. Decision is permanent once made.</p>
+                <div class="star-note">★ <strong>Consensus ≡ total-order broadcast</strong> (formally equivalent)</div>
+                <p><strong>Why not just single leader?</strong></p>
+                <ul>
+                    <li>Easy for ordering, but leader crash requires consensus to safely pick new leader</li>
+                    <li><strong>Split-brain:</strong> two nodes both think they're leader → data corruption</li>
+                </ul>
+                <p><strong>Common algorithms</strong></p>
+                <ul>
+                    <li><strong>Paxos</strong> — single-value consensus</li>
+                    <li><strong>Multi-Paxos</strong> — generalization to replicated log (TOB)</li>
+                    <li><strong>Raft</strong> — same power as Multi-Paxos, designed for understandability</li>
+                    <li><strong>ZAB, Viewstamped Replication</strong> — FIFO-TOB, used in ZooKeeper</li>
+                    <li>System model: crash-recovery + partial synchrony. Impossible in async (FLP)</li>
+                </ul>
+
+                <hr class="notes-divider">
+
+                <h3>6.2 Raft — Leader Election</h3>
+                <p><strong>Node states</strong></p>
+                <ul>
+                    <li><strong>Follower</strong> — default; waits for heartbeats</li>
+                    <li><strong>Candidate</strong> — didn't hear from leader, starts election</li>
+                    <li><strong>Leader</strong> — elected; handles all writes, replicates log</li>
+                </ul>
+                <p><strong>Election flow</strong></p>
+                <ul>
+                    <li>Follower timeout → Candidate, increments term, requests votes</li>
+                    <li>Each node votes at most once per term</li>
+                    <li>Quorum of votes → Leader. Split vote → new election with higher term</li>
+                </ul>
+                <div class="star-note">★ <strong>Invariant 1:</strong> Same term# + same log index → logs identical up to that index</div>
+                <div class="star-note">★ <strong>Invariant 2:</strong> Committed log entry never changed; uncommitted may be overwritten</div>
+                <ul>
+                    <li>Each log entry = (msg, term). Multiple leaders OK only if from different terms</li>
+                </ul>
+
+                <hr class="notes-divider">
+
+                <h3>7.1 Two-Phase Commit (2PC)</h3>
+                <p>Atomic commit across nodes: all commit or all abort. Any node can veto (unlike consensus).</p>
+                <p><strong>Protocol</strong></p>
+                <ul>
+                    <li><strong>Phase 1 (Prepare):</strong> coord sends Prepare(T) → each node votes Yes (locks) or No (aborts)</li>
+                    <li><strong>Phase 2 (Commit):</strong> all Yes → Commit(T); any No → Abort(T)</li>
+                </ul>
+                <div class="star-note">★ <strong>Blocking problem:</strong> coordinator crash after Yes votes but before Commit → participants stuck holding locks</div>
+                <p>Note: Fault-tolerant 2PC via consensus is Kleppmann's own variant. 3PC / Tx Commit are different.</p>
+
+                <hr class="notes-divider">
+
+                <h3>7.2 Linearizability</h3>
+                <p>Operations behave as if executed atomically at single point in time on single copy of data.</p>
+                <ul>
+                    <li>Every read sees the most recent write</li>
+                    <li>Quorum reads + writes alone do NOT guarantee linearizability</li>
+                </ul>
+                <p><strong>ABD algorithm</strong></p>
+                <ul>
+                    <li>After reading from quorum, write value back to quorum before returning ('read repair')</li>
+                    <li>This extra write step makes quorum ops linearizable</li>
+                    <li>Linearizable CAS in distributed system requires total-order broadcast</li>
+                </ul>
+
+                <hr class="notes-divider">
+
+                <h3>7.3 Eventual Consistency</h3>
+                <p>Linearizability is costly. Eventual consistency trades guarantees for perf.</p>
+                <p><strong>Eventual consistency</strong></p>
+                <ul>
+                    <li>All non-faulty replicas eventually deliver same updates (no time guarantee)</li>
+                </ul>
+                <p><strong>Strong Eventual Consistency (SEC)</strong></p>
+                <ul>
+                    <li>Eventual delivery + convergence: same updates → same state even if in different orders</li>
+                    <li>No coordination needed; uses causal broadcast or weaker</li>
+                    <li>Concurrent updates must have a merge rule</li>
+                </ul>
+                <p><strong>CAP Theorem</strong></p>
+                <ul>
+                    <li>Strongly consistent (linearizable) OR available during network partition — not both</li>
+                    <li>Choose availability → must eventually reconcile diverged state</li>
+                </ul>
+
+                <hr class="notes-divider">
+
+                <h3>Summary: Consistency Models</h3>
+                <table class="notes-table">
+                    <thead>
+                        <tr>
+                            <th>Problem</th>
+                            <th>Wait for</th>
+                            <th>Synchrony</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Atomic Commit</td>
+                            <td>All participating nodes</td>
+                            <td>Partial sync</td>
+                        </tr>
+                        <tr>
+                            <td>Consensus / TOB / Lin. CAS</td>
+                            <td>Quorum</td>
+                            <td>Partial sync</td>
+                        </tr>
+                        <tr>
+                            <td>Linearizable get/set</td>
+                            <td>Quorum</td>
+                            <td>Async</td>
+                        </tr>
+                        <tr>
+                            <td>Eventual / Causal / FIFO</td>
+                            <td>None (local state)</td>
+                            <td>Async</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- ===================== PAPER NOTES ===================== -->
+            <div class="notes-section" id="papers">
+                <h2>Paper Notes</h2>
+
+                <h3>RPC — Birrell &amp; Nelson 1984</h3>
+                <p>Call a function on another machine as if local (location transparency). Stack: user → user-stub (marshals args) → RPCRuntime → server-stub (unmarshals) → server. Reply travels back in reverse. Key choices: binding via Grapevine name service; at-most-once semantics via dedup table; no shared address space. Perf: ≈1100µs round-trip vs 9µs local — network dominates, not stub overhead. Trap: remote call can silently fail; must handle crash/timeout explicitly, unlike local calls.</p>
+
+                <hr class="notes-divider">
+
+                <h3>Raft — Ongaro &amp; Ousterhout 2014</h3>
+                <p>Consensus / replicated log designed for understandability; equivalent power to Multi-Paxos. 3 roles: Leader (1 per term, all writes), Follower (replicates), Candidate (election). Election: follower times out → increments term, sends RequestVote; wins with majority if log is up-to-date. Randomised timeouts break splits. Log replication: leader appends, sends AppendEntries, commits once majority ACK. Entries flow leader → followers only. Safety: candidate must hold all committed entries to win ⇒ committed entries survive leader change. Invariant: same (index, term) ⇒ identical logs; committed entries never overwritten.</p>
+
+                <hr class="notes-divider">
+
+                <h3>FLP — Fischer, Lynch, Paterson 1985</h3>
+                <p>Theorem: No deterministic consensus protocol can guarantee termination in a fully asynchronous system with even one crash-stop failure. Why: Can't distinguish dead from very slow. Every protocol has a "bivalent" (undecided) config; adversary delays one message to keep it there forever. Does NOT say consensus is impossible in practice — only that guaranteed termination requires timing assumptions. Escapes: partial synchrony + timeouts; randomisation (prob-1 termination); failure detectors.</p>
+
+                <hr class="notes-divider">
+
+                <h3>Partial Synchrony — Dwork, Lynch, Stockmeyer 1988</h3>
+                <p>Timing bounds exist but are unknown (or only hold after Global Stabilisation Time, GST). Result: consensus is solvable under partial synchrony. Safety never requires timing; liveness needs timeouts that fire correctly after GST. Paxos/Raft live here: always safe, just possibly slow during async periods.</p>
+
+                <hr class="notes-divider">
+
+                <h3>Paper Trail + Sergey Notes on FLP</h3>
+                <p>Paper Trail: every initial config is bivalent; every bivalent config has a bivalent successor reachable by delaying one process ⇒ adversary keeps system undecided indefinitely. Sergey: FLP attacks progress not correctness. Protocol may be stuck but never wrong. Escape via clocks/timeouts (partial synchrony).</p>
+
+                <hr class="notes-divider">
+
+                <h3>Failure Detectors — Chandra &amp; Toueg 1996</h3>
+                <p>Oracle that suspects crashed processes (allowed to be wrong). Completeness: every crashed process eventually suspected. Accuracy: degree to which live processes avoid false suspicion. Classes: ◇W (eventually weak) is the minimal power needed to solve consensus in async model. Paxos/Raft timeouts implement ◇P (eventually perfect).</p>
+
+                <hr class="notes-divider">
+
+                <h3>Chandy-Lamport Snapshot — 1985</h3>
+                <p>Take a consistent global checkpoint of a live system without stopping it. Algorithm: initiator saves state, sends marker on all outgoing channels. On first marker received on channel c: save state, buffer all other incoming channels until their marker arrives. Result: consistent cut — no recorded receipt predates a recorded send. Uses: deadlock detection, checkpointing, GC.</p>
+
+                <hr class="notes-divider">
+
+                <h3>State Machine Replication — Schneider 1990</h3>
+                <p>Same initial state + same commands in same order ⇒ identical replicas. Requirements: (1) same requests to all; (2) same total order (= total-order broadcast); (3) deterministic execution. Fail-stop needs f+1 replicas; Byzantine needs 3f+1. SMR ≡ consensus ≡ TOB (inter-reducible).</p>
+
+                <hr class="notes-divider">
+
+                <h3>Chain Replication — van Renesse &amp; Schneider 2004</h3>
+                <p>Servers in a chain. Head takes writes; each node forwards; Tail commits and serves reads. Linearizability: reads from Tail always see latest committed write. Failure: separate master removes failed node, links predecessor to successor. Benefit: write/read load separated; simpler linearizability than Paxos for primary-backup.</p>
+
+                <hr class="notes-divider">
+
+                <h3>Part-Time Parliament (Paxos) — Lamport 1998</h3>
+                <p>Phase 1 (Prepare/Promise): proposer picks ballot b, asks acceptors to promise not to accept b′ &lt; b and to report any already-accepted value. Phase 2 (Accept/Accepted): proposer sends value (highest already-accepted if any); committed once majority accepts. Multi-Paxos: stable leader skips Phase 1 for subsequent slots; gaps filled with no-ops. Safety: two majorities always overlap, preventing two decisions. Liveness: needs stable leader; dueling proposers can stall.</p>
+
+                <hr class="notes-divider">
+
+                <h3>Paxos Made Moderately Complex (PMMC)</h3>
+                <p>Multi-Paxos roles: Replicas (hold log), Leaders (scout → Phase1, commander → Phase2), Acceptors (vote). Scout → p1a → quorum p1b → adopted. Commander → p2a → quorum p2b → decision. Higher ballot preempts → restart scout.</p>
+
+                <hr class="notes-divider">
+
+                <h3>ZooKeeper / ZAB</h3>
+                <p>ZooKeeper: coordination service — znodes (tree), watches, ephemeral nodes. Linearizable writes; FIFO client-order reads. ZAB: FIFO-total-order broadcast. Leader proposes with epoch+zxid; followers ACK; leader commits. Unlike Paxos: FIFO per-sender ordering is a hard guarantee; epoch = term. Recovery: new leader re-proposes all ACKed-but-uncommitted ops before taking new requests.</p>
+
+                <hr class="notes-divider">
+
+                <h3>Byzantine Generals — Lamport, Shostak, Pease 1982</h3>
+                <p>n nodes, ≤ f Byzantine (arbitrary/lying). Loyal nodes must agree. Oral msgs: solvable iff n ≥ 3f+1. Signed msgs: solvable for any n &gt; f. Intuition: without signatures, one traitor can relay conflicting stories to two loyals who can't detect forgery.</p>
+
+                <hr class="notes-divider">
+
+                <h3>PBFT — Castro &amp; Liskov 1999</h3>
+                <p>First practical BFT for async networks; n ≥ 3f+1. 3 phases: Pre-prepare (primary assigns seq#), Prepare (wait 2f matching), Commit (wait 2f+1, execute). View change: replicas timeout primary → elect next, recover uncommitted ops. MACs in normal path (not public-key). Only 3% slower than unreplicated NFS.</p>
+
+                <hr class="notes-divider">
+
+                <h3>Consistent Hashing — Karger et al. 1997</h3>
+                <p>Problem: standard modular hashing remaps ≈all keys when a server joins/leaves. Fix: hash servers and keys onto a ring; key → first server clockwise. Adding/removing 1 server moves only O(K/n) keys. Virtual nodes balance load. Used in: Akamai CDN, Dynamo, Cassandra.</p>
+
+                <hr class="notes-divider">
+
+                <h3>Chord — Stoica et al. 2001</h3>
+                <p>P2P lookup: key → responsible node in O(log N) hops via finger table (O(log N) pointers at exponentially increasing ring distances). Successor pointer alone guarantees correctness (slow); fingers give speed. Join/leave: O(log² N) msgs.</p>
+
+                <hr class="notes-divider">
+
+                <h3>Bayou — Terry et al. 1995</h3>
+                <p>Weakly-connected replicated storage; writes accepted offline. Tentative writes committed in global order by primary. Conflicts resolved per-write via dependency check + merge procedure. On sync: undo tentative log, apply committed, replay tentative. App-specific conflict resolution; eventual consistency with causal ordering.</p>
+
+                <hr class="notes-divider">
+
+                <h3>Dynamo — DeCandia et al. 2007</h3>
+                <p>Highly available KV store; AP (trades consistency for availability). Consistent hashing with virtual nodes. Quorums: R+W &gt; N; typical N=3, R=W=2. Conflicts: vector clocks track causality; divergent versions sent to client for app-level merge. Gossip for membership/failure detection. Merkle trees for anti-entropy sync.</p>
+
+                <hr class="notes-divider">
+
+                <h3>Session Guarantees — Terry et al. 1994</h3>
+                <p>4 guarantees weaker than linearizability, stronger than nothing, for eventual-consistency stores: Read Your Writes; Monotonic Reads (no going back in time); Writes Follow Reads (causal order); Monotonic Writes (session order). Implemented via per-session version vectors; replica must be at least as fresh as session's last-seen state.</p>
+
+                <hr class="notes-divider">
+
+                <h3>Linearizability — Herlihy &amp; Wing 1990</h3>
+                <p>Strongest correctness condition for concurrent objects. Every op appears to take effect atomically at a single point (linearisation point) between its invocation and response. Local: system is linearizable iff each object is linearizable independently. Not serializability: linearizability is per-op/per-object; serializable is per-transaction. Requires global coordination; CAP-incompatible with availability.</p>
+
+                <hr class="notes-divider">
+
+                <h3>ABD / Shared Memory in Message Passing — Attiya et al. 1995</h3>
+                <p>Simulates a linearizable register with quorums. Write: broadcast (ts, val) to all; wait for majority ACK. Read: query majority → find highest (ts, val) → write it back to majority (read-repair) → return val. Write-back step is what gives linearizability; without it, stale reads are possible.</p>
+
+                <hr class="notes-divider">
+
+                <h3>2PC — Gray 1981</h3>
+                <p>All nodes commit or all abort (atomic commit). Phase 1: coordinator sends Prepare; participants vote Yes (lock) or No. Phase 2: all Yes → Commit; any No → Abort. Blocking: coordinator crash after Yes votes but before Commit ⇒ participants hold locks indefinitely. Not fault-tolerant.</p>
+
+                <hr class="notes-divider">
+
+                <h3>3PC — Skeen 1983</h3>
+                <p>Breaks 2PC blocking by adding Pre-commit phase: Prepare → Pre-commit → Commit. Pre-commit signals "all voted Yes"; a node receiving it can commit or abort safely even if coordinator crashes. Caveat: fails under network partitions (split-brain). Rarely used; Paxos-based 2PC preferred.</p>
+
+                <hr class="notes-divider">
+
+                <h3>Consensus on Transaction Commit — Lamport &amp; Gray 2006</h3>
+                <p>Replace 2PC coordinator with a Paxos group. Each participant's Yes/No vote is logged via Paxos; any node can reconstruct the outcome. Non-blocking atomic commit tolerating f failures with 2f+1 Paxos acceptors.</p>
+
+                <hr class="notes-divider">
+
+                <h3>Percolator — Peng &amp; Dabber 2010</h3>
+                <p>Incremental processing on Bigtable; powers Google web indexing. Transactions: snapshot isolation via MVCC timestamps. Reads use start-ts snapshot; commit assigns commit-ts. 2PC over Bigtable: locks are Bigtable cells; primary lock committed first, then secondaries. Observers: trigger on column change, replace MapReduce for incremental work. Result: document age in index dropped ∼50%.</p>
+
+                <hr class="notes-divider">
+
+                <h3>Coda — Satyanarayanan et al.</h3>
+                <p>DFS for mobile/disconnected clients (CMU). Disconnected op: Venus cache on client; reads/writes hit cache offline; reintegration replays writes on reconnect. Version vectors detect conflicts; flagged to user. Hoarding: pre-fetch predicted-needed files before disconnect.</p>
+
+                <hr class="notes-divider">
+
+                <h3>NFS — Sun 1985</h3>
+                <p>First widely-deployed DFS. Stateless server (each RPC self-contained with file handle + offset) ⇒ crash recovery = client retry. Close-to-open consistency: flush on close, check freshness on open. Not linearizable. Lesson: statelessness and simplicity beat strong consistency for adoption.</p>
+
+                <hr class="notes-divider">
+
+                <h3>MapReduce — Dean &amp; Ghemawat 2004</h3>
+                <p>Parallel batch processing model: map(k,v)→[(k',v')] then reduce(k',[v'])→[v'']. Framework handles partitioning, scheduling, re-execution. Straggler mitigation via backup tasks. Fault tolerance: re-run map on worker failure (local disk output); reduce output goes to GFS.</p>
+
+                <hr class="notes-divider">
+
+                <h3>GFS — Ghemawat et al. 2003</h3>
+                <p>Distributed FS for large sequential reads and append-mostly workloads. Single Master (metadata only; in-memory, WAL) + Chunkservers (64 MB chunks, 3× replicated). Client contacts master once for chunk locations, then writes directly to chunkservers (master off data path). Consistency: relaxed — concurrent appends may produce duplicates/padding; apps must be tolerant.</p>
+
+                <hr class="notes-divider">
+
+                <h3>Bigtable — Chang et al. 2006</h3>
+                <p>Sparse, distributed, persistent sorted map: (row, column family:qualifier, timestamp) → bytes. Rows lexicographically sorted; row ranges = tablets assigned to Tablet Servers by Master. Chubby (Paxos lock service) for master election and root tablet location. Write path: Memtable (in-RAM) + WAL → compacted to SSTable files on GFS.</p>
+
+                <hr class="notes-divider">
+
+                <h3>Spanner — Corbett et al. 2012</h3>
+                <p>Google's globally-distributed, strongly consistent relational DB. TrueTime: TT.now() returns interval [earliest, latest] bounding true wall-clock time (GPS + atomic clocks per datacenter, drift-bounded). External consistency: T1 commits before T2 starts ⇒ ts(T1) &lt; ts(T2). Enforced by commit-wait: delay commit until TT.after(commit_ts). Enables lock-free read-only transactions and globally consistent snapshots. Paxos groups per shard; 2PC across shards.</p>
+            </div>
+
+        </article>
+    </section>
+
+    <footer class="footer">
+        &copy; 2025 Om Agrawal. All rights reserved.
+    </footer>
+    <script src="../script.js"></script>
+</body>
+</html>
