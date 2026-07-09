@@ -5,109 +5,118 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Distributed Systems - Class Notes</title>
     <link rel="stylesheet" href="../styles.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Geist:wght@300..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <style>
-        .notes-section {
+        .v2 .blog-post .notes-section {
             margin-top: 2.5rem;
         }
-        .notes-section h2 {
-            font-size: 1.6rem;
-            border-bottom: 2px solid #e5b93d;
+        .v2 .blog-post .notes-section h2 {
+            font-family: var(--display);
+            font-size: 28px;
+            font-weight: 400;
+            letter-spacing: -0.4px;
+            border-bottom: 1px solid var(--border);
             padding-bottom: 0.4rem;
             margin-bottom: 1.5rem;
         }
-        .notes-section h3 {
-            font-size: 1.15rem;
-            margin-top: 1.8rem;
-            margin-bottom: 0.5rem;
-            color: #222;
+        .v2 .blog-post .notes-section h3 {
+            font-family: var(--display);
+            font-size: 21px;
+            font-weight: 400;
+            letter-spacing: -0.2px;
+            margin: 1.8rem 0 0.5rem;
         }
-        .notes-section h4 {
+        .v2 .blog-post .notes-section h4 {
+            font-family: 'Geist', sans-serif;
             font-size: 1rem;
-            margin-top: 1.2rem;
-            margin-bottom: 0.3rem;
-            color: #333;
+            font-weight: 600;
+            letter-spacing: 0;
+            margin: 1.2rem 0 0.3rem;
         }
-        .notes-section p {
+        .v2 .blog-post .notes-section p {
             line-height: 1.7;
             margin-bottom: 0.6rem;
         }
-        .notes-section ul {
+        .v2 .blog-post .notes-section ul {
             padding-left: 1.4rem;
             margin-bottom: 0.8rem;
         }
-        .notes-section li {
+        .v2 .blog-post .notes-section li {
             line-height: 1.7;
             margin-bottom: 0.2rem;
         }
-        .star-note {
-            background: #fffbea;
-            border-left: 4px solid #e5b93d;
+        .v2 .star-note {
+            background: var(--subtle);
+            border-left: 3px solid var(--accent);
             padding: 0.4rem 0.8rem;
             margin: 0.6rem 0;
             border-radius: 0 4px 4px 0;
             font-size: 0.95rem;
         }
-        .notes-divider {
+        .v2 .notes-divider {
             border: none;
-            border-top: 1px solid #e8e8e8;
+            border-top: 1px solid var(--border);
             margin: 2rem 0;
         }
-        .notes-table {
+        .v2 .notes-table {
             width: 100%;
             border-collapse: collapse;
             margin: 1rem 0;
             font-size: 0.95rem;
         }
-        .notes-table th, .notes-table td {
-            border: 1px solid #ddd;
+        .v2 .notes-table th, .v2 .notes-table td {
+            border: 1px solid var(--border);
             padding: 0.5rem 0.8rem;
             text-align: left;
         }
-        .notes-table th {
-            background: #f5f5f5;
+        .v2 .notes-table th {
+            background: var(--subtle);
             font-weight: 600;
         }
-        .notes-table tr:nth-child(even) td {
-            background: #fafafa;
+        .v2 .notes-table tr:nth-child(even) td {
+            background: var(--subtle);
         }
-        .section-nav {
+        .v2 .section-nav {
             display: flex;
             gap: 0.5rem;
             flex-wrap: wrap;
             margin-bottom: 2rem;
         }
-        .section-nav a {
-            font-size: 0.85rem;
-            color: #555;
-            text-decoration: none;
-            border: 1px solid #ddd;
-            padding: 0.2rem 0.6rem;
-            border-radius: 4px;
+        .v2 .blog-post article .section-nav a {
+            font-family: var(--mono);
+            font-size: 11px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            color: var(--muted);
+            border: 1px solid var(--border);
+            padding: 0.3rem 0.8rem;
+            border-radius: 999px;
         }
-        .section-nav a:hover {
-            background: #f5f5f5;
+        .v2 .blog-post article .section-nav a:hover {
+            color: var(--accent);
+            border-color: var(--accent);
         }
     </style>
 </head>
-<body>
-    <header class="header">
-        <div class="navbar">
-            <h1 class="logo"><a href="../index.html">Om Agrawal</a></h1>
-            <nav class="nav-links">
-                <ul>
-                    <li><a href="../index.html#top">About Me</a></li>
-                    <li><a href="../index.html#projects">Projects</a></li>
-                    <li><a href="../index.html#experience">Experience</a></li>
-                    <li><a href="../blog.html">ML Notes</a></li>
-                    <li><a href="../classes.html">Class Notes</a></li>
-                </ul>
-            </nav>
-            <div class="hamburger">
-                <i class="fas fa-bars"></i>
-            </div>
-        </div>
+<body class="v2">
+    <script>
+        // Set theme before first paint to avoid a flash
+        try {
+            var t = localStorage.getItem('v2-theme');
+            if (t === 'dark') document.body.dataset.theme = 'dark';
+        } catch (e) {}
+    </script>
+        <header class="v2-nav">
+        <a class="v2-wordmark mag" href="../index.html">Om Agrawal</a>
+        <nav class="v2-links">
+            <a class="mag" href="../index.html#projects">Work</a>
+            <a class="mag" href="../blog.html">Writing</a>
+            <a class="mag active" href="../classes.html">Notes</a>
+            <a class="mag" href="../index.html#contact">Contact</a>
+            <button class="v2-theme" type="button" aria-label="Toggle dark mode">dark</button>
+        </nav>
     </header>
 
     <section class="section blog-post">
@@ -604,9 +613,10 @@
         </article>
     </section>
 
-    <footer class="footer">
-        &copy; 2025 Om Agrawal. All rights reserved.
+        <footer class="v2-footer">
+        <span>© 2026 Om Agrawal</span>
+        <span>Austin, TX</span>
     </footer>
-    <script src="../script.js"></script>
+    <script src="../home.js"></script>
 </body>
 </html>

@@ -5,26 +5,27 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Manual Backpropagation on Tensors - Blog</title>
     <link rel="stylesheet" href="../styles.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Geist:wght@300..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 </head>
-<body>
-    <header class="header">
-        <div class="navbar">
-            <h1 class="logo"><a href="../index.html">Om Agrawal</a></h1>
-            <nav class="nav-links">
-                <ul>
-                    <li><a href="../index.html#top">About Me</a></li>
-                    <li><a href="../index.html#projects">Projects</a></li>
-                    <li><a href="../index.html#experience">Experience</a></li>
-                    <li><a href="../blog.html">ML Notes</a></li>
-                    <li><a href="../classes.html">Class Notes</a></li>
-                </ul>
-            </nav>
-            <div class="hamburger">
-                <i class="fas fa-bars"></i>
-            </div>
-        </div>
+<body class="v2">
+    <script>
+        // Set theme before first paint to avoid a flash
+        try {
+            var t = localStorage.getItem('v2-theme');
+            if (t === 'dark') document.body.dataset.theme = 'dark';
+        } catch (e) {}
+    </script>
+        <header class="v2-nav">
+        <a class="v2-wordmark mag" href="../index.html">Om Agrawal</a>
+        <nav class="v2-links">
+            <a class="mag" href="../index.html#projects">Work</a>
+            <a class="mag active" href="../blog.html">Writing</a>
+            <a class="mag" href="../classes.html">Notes</a>
+            <a class="mag" href="../index.html#contact">Contact</a>
+            <button class="v2-theme" type="button" aria-label="Toggle dark mode">dark</button>
+        </nav>
     </header>
     <section class="section blog-post">
 
@@ -525,9 +526,10 @@ for _ in range(20):
         </article>
         <a href="../blog.html" class="back-link">&larr; Back to Blog</a>
     </section>
-    <footer class="footer">
-        &copy; 2025 Om Agrawal. All rights reserved.
+        <footer class="v2-footer">
+        <span>© 2026 Om Agrawal</span>
+        <span>Austin, TX</span>
     </footer>
-    <script src="../script.js"></script>
+    <script src="../home.js"></script>
 </body>
 </html>

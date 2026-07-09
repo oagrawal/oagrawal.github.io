@@ -3,96 +3,134 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Blog - Om Agrawal</title>
+    <title>Writing - Om Agrawal</title>
     <link rel="stylesheet" href="styles.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Geist:wght@300..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 </head>
-<body>
-    <header class="header">
-        <div class="navbar">
-            <h1 class="logo"><a href="index.html">Om Agrawal</a></h1>
-            <nav class="nav-links">
-                <ul>
-                    <li><a href="index.html#top">About Me</a></li>
-                    <li><a href="index.html#projects">Projects</a></li>
-                    <li><a href="index.html#experience">Experience</a></li>
-                    <li><a href="blog.html">ML Notes</a></li>
-                    <li><a href="classes.html">Class Notes</a></li>
-                </ul>
-            </nav>
-            <div class="hamburger">
-                <i class="fas fa-bars"></i>
-            </div>
-        </div>
+<body class="v2">
+    <script>
+        // Set theme before first paint to avoid a flash
+        try {
+            var t = localStorage.getItem('v2-theme');
+            if (t === 'dark') document.body.dataset.theme = 'dark';
+        } catch (e) {}
+    </script>
+
+    <header class="v2-nav">
+        <a class="v2-wordmark mag" href="index.html">Om Agrawal</a>
+        <nav class="v2-links">
+            <a class="mag" href="index.html#projects">Work</a>
+            <a class="mag active" href="blog.html">Writing</a>
+            <a class="mag" href="classes.html">Notes</a>
+            <a class="mag" href="index.html#contact">Contact</a>
+            <button class="v2-theme" type="button" aria-label="Toggle dark mode">dark</button>
+        </nav>
     </header>
-    <section class="section">
-        <h2>Notes</h2>
-        <p class="blog-intro">
-            I've been fascinated by the emergent capabilities that appear as we scale generative models. It surprised me that a simple objective like next-word prediction can produce something that behaves like a world model, and I wanted to understand exactly how that happens at the implementation level. So I worked through Andrej Karpathy's Zero to Hero series, coding each lecture rather than just watching, and documented my progress in this technical blog.
-        </p>
-        <p class="blog-intro">
-            The blog builds the language model stack from first principles: an autograd engine, a bigram character-level model, an MLP, batch normalization, a WaveNet-inspired model, a character-level transformer, a BPE tokenizer, and finally GPT-2 pretrained on 4 A100 GPUs.
-        </p>
-        <div class="blog-list">
-            <div class="blog-card">
-                <h3><a href="blog/GPT2.html">Reproducing GPT-2 on 4 A100 GPUs</a></h3>
-                <p>Full reproduction of the 124M parameter GPT-2 model from scratch. Built the transformer class (blocks, MLP, causal multi-headed self-attention), loaded released weights to verify correctness, then reset and trained from scratch. Implemented bfloat16 mixed precision, torch.compile, FlashAttention (manual integration), power-of-two tensor sizing, cosine LR decay with linear warmup, selective weight decay, gradient accumulation for 0.5M-token batches, and DDP across 4 A100 GPUs. Trained on FineWeb-Edu 10B subset; evaluated on HellaSwag. Our final model beats the reference GPT-2 124M eval score.</p>
-                <span class="blog-date">March 20, 2026</span>
-            </div>
-            <div class="blog-card">
-                <h3><a href="blog/Tokenization.html">Tokenization</a></h3>
-                <p>Understanding how tokenization works in LLMs – Byte Pair Encoding, GPT-2/TikToken patterns, special tokens, and why tokenization explains many LLM quirks.</p>
-                <span class="blog-date">February 21, 2026</span>
-            </div>
-            <div class="blog-card">
-                <h3><a href="blog/BuildingGPT.html">Building GPT</a></h3>
-                <p>Building a character-level language model from scratch using transformers – from the simplest bigram model through self-attention, multi-head attention, feed forward networks, residual connections, and layer norm.</p>
-                <span class="blog-date">February 19, 2026</span>
-            </div>
-            <div class="blog-card">
-                <h3><a href="blog/WaveNet.html">Building a WaveNet-Inspired MLP Architecture</a></h3>
-                <p>A deep dive into building a WaveNet-inspired MLP architecture, exploring hierarchical structures and improvements to the model.</p>
-                <span class="blog-date">August 28, 2025</span>
-            </div>
-            <div class="blog-card">
-                <h3><a href="blog/ManualBackProp.html">Backprop on Tensors: Understanding PyTorch's Autograd Engine</a></h3>
-                <p>A deep dive into the inner workings of the backward pass in neural networks, implementing manual backpropagation at the tensor level to match PyTorch's autograd.</p>
-                <span class="blog-date">August 18, 2025</span>
-            </div>
-            <div class="blog-card">
-                <h3><a href="blog/BatchNorm.html">Batch Normalization Deep Dive</a></h3>
-                <p>A deep dive into Batch Normalization, a technique to stabilize and accelerate the training of deep neural networks.</p>
-                <span class="blog-date">July 22, 2025</span>
-            </div>
 
-            <div class="blog-card">
-                <h3><a href="blog/MLPLanguageModel.html">MLP Language Model</a></h3>
-                <p>A character-level language model using a multi-layer perceptron to predict the next character in a sequence.</p>
-                <span class="blog-date">July 14, 2025</span>
-            </div>
-
-            <div class="blog-card">
-                <h3><a href="blog/BigramLM.html">Bigram Character-Level Language Model</a></h3>
-                <p>An exploration of building a bigram character-level language model using both frequency counting and a neural network approach.</p>
-                <span class="blog-date">July 4, 2025</span>
-            </div>
-            <div class="blog-card">
-                <h3><a href="blog/AutogradDeepDive.html">Autograd Engine Deep Dive</a></h3>
-                <p>A deep dive into building a simple autograd engine for neural networks, explaining automatic differentiation and backpropagation.</p>
-                <span class="blog-date">July 3, 2025</span>
-            </div>
-            <div class="blog-card">
-                <h3><a href="blog/HuggingFaceTransformers.html">Hugging Face Transformer's Library</a></h3>
-                <p>A quick introduction to the Hugging Face Transformers library and how to get started with state-of-the-art NLP models.</p>
-                <span class="blog-date">June 8, 2025</span>
-            </div>
-            <!-- Add more blog-card divs here for new blogs -->
+    <main class="v2-page">
+        <div class="v2-page-head">
+            <p class="v2-eyebrow">ML Notes · 10 posts</p>
+            <h1>Writing</h1>
+            <p class="v2-page-intro">
+                I've been fascinated by the emergent capabilities that appear as we scale generative models. It surprised me that a simple objective like next-word prediction can produce something that behaves like a world model, and I wanted to understand exactly how that happens at the implementation level. So I worked through Andrej Karpathy's Zero to Hero series, coding each lecture rather than just watching, and documented my progress in this technical blog.
+            </p>
+            <p class="v2-page-intro">
+                The blog builds the language model stack from first principles: an autograd engine, a bigram character-level model, an MLP, batch normalization, a WaveNet-inspired model, a character-level transformer, a BPE tokenizer, and finally GPT-2 pretrained on 4 A100 GPUs.
+            </p>
         </div>
-    </section>
-    <footer class="footer">
-        &copy; 2025 Om Agrawal. All rights reserved.
+
+        <div class="v2-page-list">
+            <a class="v2-index-row" href="blog/GPT2.html">
+                <span class="v2-meta">Mar 20, 2026</span>
+                <span>
+                    <span class="v2-index-title">Reproducing GPT-2 on 4 A100 GPUs</span>
+                    <span class="v2-index-blurb">Full reproduction of the 124M parameter GPT-2 from scratch — bfloat16, torch.compile, FlashAttention, gradient accumulation, DDP across 4 A100s. Trained on FineWeb-Edu 10B; beats the reference eval score on HellaSwag.</span>
+                </span>
+                <span class="v2-read">read →</span>
+            </a>
+            <a class="v2-index-row" href="blog/Tokenization.html">
+                <span class="v2-meta">Feb 21, 2026</span>
+                <span>
+                    <span class="v2-index-title">Tokenization</span>
+                    <span class="v2-index-blurb">Understanding how tokenization works in LLMs — Byte Pair Encoding, GPT-2/TikToken patterns, special tokens, and why tokenization explains many LLM quirks.</span>
+                </span>
+                <span class="v2-read">read →</span>
+            </a>
+            <a class="v2-index-row" href="blog/BuildingGPT.html">
+                <span class="v2-meta">Feb 19, 2026</span>
+                <span>
+                    <span class="v2-index-title">Building GPT</span>
+                    <span class="v2-index-blurb">Building a character-level language model from scratch using transformers — from the simplest bigram model through self-attention, multi-head attention, feed forward networks, residual connections, and layer norm.</span>
+                </span>
+                <span class="v2-read">read →</span>
+            </a>
+            <a class="v2-index-row" href="blog/WaveNet.html">
+                <span class="v2-meta">Aug 28, 2025</span>
+                <span>
+                    <span class="v2-index-title">Building a WaveNet-Inspired MLP Architecture</span>
+                    <span class="v2-index-blurb">A deep dive into building a WaveNet-inspired MLP architecture, exploring hierarchical structures and improvements to the model.</span>
+                </span>
+                <span class="v2-read">read →</span>
+            </a>
+            <a class="v2-index-row" href="blog/ManualBackProp.html">
+                <span class="v2-meta">Aug 18, 2025</span>
+                <span>
+                    <span class="v2-index-title">Backprop on Tensors: Understanding PyTorch's Autograd Engine</span>
+                    <span class="v2-index-blurb">A deep dive into the inner workings of the backward pass in neural networks, implementing manual backpropagation at the tensor level to match PyTorch's autograd.</span>
+                </span>
+                <span class="v2-read">read →</span>
+            </a>
+            <a class="v2-index-row" href="blog/BatchNorm.html">
+                <span class="v2-meta">Jul 22, 2025</span>
+                <span>
+                    <span class="v2-index-title">Batch Normalization Deep Dive</span>
+                    <span class="v2-index-blurb">A deep dive into Batch Normalization, a technique to stabilize and accelerate the training of deep neural networks.</span>
+                </span>
+                <span class="v2-read">read →</span>
+            </a>
+            <a class="v2-index-row" href="blog/MLPLanguageModel.html">
+                <span class="v2-meta">Jul 14, 2025</span>
+                <span>
+                    <span class="v2-index-title">MLP Language Model</span>
+                    <span class="v2-index-blurb">A character-level language model using a multi-layer perceptron to predict the next character in a sequence.</span>
+                </span>
+                <span class="v2-read">read →</span>
+            </a>
+            <a class="v2-index-row" href="blog/BigramLM.html">
+                <span class="v2-meta">Jul 4, 2025</span>
+                <span>
+                    <span class="v2-index-title">Bigram Character-Level Language Model</span>
+                    <span class="v2-index-blurb">An exploration of building a bigram character-level language model using both frequency counting and a neural network approach.</span>
+                </span>
+                <span class="v2-read">read →</span>
+            </a>
+            <a class="v2-index-row" href="blog/AutogradDeepDive.html">
+                <span class="v2-meta">Jul 3, 2025</span>
+                <span>
+                    <span class="v2-index-title">Autograd Engine Deep Dive</span>
+                    <span class="v2-index-blurb">A deep dive into building a simple autograd engine for neural networks, explaining automatic differentiation and backpropagation.</span>
+                </span>
+                <span class="v2-read">read →</span>
+            </a>
+            <a class="v2-index-row" href="blog/HuggingFaceTransformers.html">
+                <span class="v2-meta">Jun 8, 2025</span>
+                <span>
+                    <span class="v2-index-title">Hugging Face Transformer's Library</span>
+                    <span class="v2-index-blurb">A quick introduction to the Hugging Face Transformers library and how to get started with state-of-the-art NLP models.</span>
+                </span>
+                <span class="v2-read">read →</span>
+            </a>
+            <!-- Add more v2-index-row links here for new posts -->
+        </div>
+    </main>
+
+    <footer class="v2-footer">
+        <span>© 2026 Om Agrawal</span>
+        <span>Austin, TX</span>
     </footer>
-    <script src="script.js"></script>
+
+    <script src="home.js"></script>
 </body>
 </html>
