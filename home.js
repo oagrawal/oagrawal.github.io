@@ -1,7 +1,7 @@
 // Editorial site interactions (all pages): magnetic links, scroll-reveal,
 // view-all projects toggle (homepage only), dark-mode toggle.
 
-// Magnetic links — pull toward the cursor within the element's box (max ~8px)
+// Magnetic links: pull toward the cursor within the element's box (max ~8px)
 const MAG_STRENGTH = 8;
 document.querySelectorAll('.mag').forEach(el => {
     el.addEventListener('mousemove', e => {
@@ -15,7 +15,7 @@ document.querySelectorAll('.mag').forEach(el => {
     });
 });
 
-// Scroll-reveal — reveals once, doesn't re-trigger
+// Scroll-reveal: reveals once, doesn't re-trigger
 const revealObserver = new IntersectionObserver(entries => {
     entries.forEach(entry => {
         if (entry.isIntersecting) {
@@ -33,7 +33,7 @@ const viewAll = document.getElementById('view-all');
 if (viewAll && moreProjects) {
     viewAll.addEventListener('click', () => {
         moreProjects.hidden = !moreProjects.hidden;
-        viewAll.textContent = moreProjects.hidden ? 'View all 13 projects →' : 'Show fewer →';
+        viewAll.textContent = moreProjects.hidden ? 'View all 15 projects →' : 'Show fewer →';
     });
 }
 

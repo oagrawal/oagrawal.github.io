@@ -8,8 +8,8 @@ No shared address space. Multiple devices communicate over network for one objec
 
 **Why distribute?**
 - Inherently distributed apps (e.g. messaging across the world)
-- Better reliability — survive node failures
-- Better perf — locality; solve bigger problems
+- Better reliability: survive node failures
+- Better perf: locality; solve bigger problems
 
 ★ **Disadvantage:** networks go down, processes crash → need fault tolerance
 
@@ -33,7 +33,7 @@ RPC = local function call that runs on a remote machine. Goal: **location transp
 - Server unmarshals → runs real fn → marshals result → sends m2 back
 - Client stub unmarshals m2 → returns value as if local
 
-★ Location transparency breaks with failures — remote calls can hang or silently lose results
+★ Location transparency breaks with failures. Remote calls can hang or silently lose results
 
 **In practice**
 - Client–server: browser fetching web page
@@ -47,7 +47,7 @@ RPC = local function call that runs on a remote machine. Goal: **location transp
 
 Two armies coordinate attack via messengers that may be captured. No guaranteed agreement over unreliable channel.
 
-★ No 'common knowledge' possible over unreliable channel — can never be 100% sure both sides agreed
+★ No 'common knowledge' possible over unreliable channel. You can never be 100% sure both sides agreed
 
 - Online shops work because credit-card charges are revocable (escape hatch), not because problem is solved
 
@@ -60,26 +60,26 @@ n generals, up to f traitors. Traitors send contradictory messages. Messages rel
 - Honest generals don't know who is a traitor; traitors know each other
 - **Theorem:** need ≥ 3f + 1 generals total to tolerate f traitors
 
-★ Cryptography (digital signatures) helps — traitor can't forge a signature
+★ Cryptography (digital signatures) helps. A traitor can't forge a signature
 
 ---
 
 ## 2.3 System Models
 
 **Network**
-- **Reliable** — always arrives, in order (not realistic)
-- **Fair-loss** — may be lost, retry eventually gets through
-- **Arbitrary** — loss, duplicates, reorder, corruption; partitions possible
+- **Reliable**: always arrives, in order (not realistic)
+- **Fair-loss**: may be lost, retry eventually gets through
+- **Arbitrary**: loss, duplicates, reorder, corruption; partitions possible
 
 **Node failure**
-- **Crash-stop** — crashes, stays silent forever
-- **Crash-recovery** — crashes but may restart; in-memory state lost
-- **Byzantine** — any deviation from algorithm (hardest)
+- **Crash-stop**: crashes, stays silent forever
+- **Crash-recovery**: crashes but may restart; in-memory state lost
+- **Byzantine**: any deviation from algorithm (hardest)
 
 **Timing**
-- **Synchronous** — known bounds on delay & processing
-- **Partially synchronous** — bounds exist but unknown, or sync after GST
-- **Asynchronous** — no timing guarantees
+- **Synchronous**: known bounds on delay & processing
+- **Partially synchronous**: bounds exist but unknown, or sync after GST
+- **Asynchronous**: no timing guarantees
 
 Note: Pure synchrony unrealistic. Most systems assume partial synchrony.
 
@@ -92,9 +92,9 @@ Note: Pure synchrony unrealistic. Most systems assume partial synchrony.
 - **Fault** = one component misbehaves; **Failure** = whole system broken
 
 **Failure detectors**
-- **Perfect FD** — never wrong. Only in synchronous systems
-- **Via timeout** — can't distinguish: crashed / slow / lost msg / delayed
-- **Eventually perfect FD** — may be wrong briefly, eventually correct. Works in partial sync
+- **Perfect FD**: never wrong. Only in synchronous systems
+- **Via timeout**: can't distinguish: crashed / slow / lost msg / delayed
+- **Eventually perfect FD**: may be wrong briefly, eventually correct. Works in partial sync
 
 ---
 
@@ -102,9 +102,9 @@ Note: Pure synchrony unrealistic. Most systems assume partial synchrony.
 
 - **Physical clock** = counts real seconds (drifts without correction)
 - **Logical clock** = counts events (not real seconds)
-- **NTP** — periodic network sync; **PTP** — GPS-synced, higher precision
-- **Monotone clock** — only moves forward; safe for elapsed time
-- **Time-of-day clock** — can jump backward; not safe for intervals
+- **NTP**: periodic network sync; **PTP**: GPS-synced, higher precision
+- **Monotone clock**: only moves forward; safe for elapsed time
+- **Time-of-day clock**: can jump backward; not safe for intervals
 
 ---
 
@@ -122,7 +122,7 @@ Note: Pure synchrony unrealistic. Most systems assume partial synchrony.
 - Each node keeps vector VC[n] (one entry per node)
 - On send: increment own entry, attach whole vector
 - On receive: element-wise max, then increment own entry
-- VC(a) < VC(b) iff a causally happened before b — complete causal order
+- VC(a) < VC(b) iff a causally happened before b, giving a complete causal order
 
 ---
 
@@ -131,19 +131,19 @@ Note: Pure synchrony unrealistic. Most systems assume partial synchrony.
 Broadcast = message to a group. Receiving ≠ delivering (hold until ordering satisfied).
 
 **Hierarchy (weakest → strongest)**
-- **Best-effort** — send, no retry on failure
-- **Reliable** — correct nodes eventually deliver if sender correct
-- **FIFO** — same-sender messages in send order
-- **Causal** — if A→B causally, all nodes deliver A before B
-- **Total order** — all nodes deliver all msgs in same order
-- **FIFO-total order** — FIFO + total order. Strongest; used for SMR
+- **Best-effort**: send, no retry on failure
+- **Reliable**: correct nodes eventually deliver if sender correct
+- **FIFO**: same-sender messages in send order
+- **Causal**: if A→B causally, all nodes deliver A before B
+- **Total order**: all nodes deliver all msgs in same order
+- **FIFO-total order**: FIFO + total order. Strongest; used for SMR
 
 ---
 
 ## 4.3 Algorithms
 
-- **Eager reliable broadcast** — rebroadcast on receipt → O(n²) msgs
-- **Gossip** — forward to random subset. Probabilistic, efficient
+- **Eager reliable broadcast**: rebroadcast on receipt → O(n²) msgs
+- **Gossip**: forward to random subset. Probabilistic, efficient
 
 ---
 
@@ -152,17 +152,17 @@ Broadcast = message to a group. Receiving ≠ delivering (hold until ordering sa
 Store same data on multiple nodes for availability & fault tolerance.
 
 **Idempotence**
-- f(f(x)) = f(x) — safe to retry. But f(g(f(x))) ≠ g(f(x)) in general
+- f(f(x)) = f(x), so it is safe to retry. But f(g(f(x))) ≠ g(f(x)) in general
 
 **Retry semantics**
-- **At-most-once** — no retry (may lose op)
-- **At-least-once** — retry until ACK (may apply twice)
-- **Exactly-once** — retry + server deduplication (hardest)
+- **At-most-once**: no retry (may lose op)
+- **At-least-once**: retry until ACK (may apply twice)
+- **Exactly-once**: retry + server deduplication (hardest)
 
 **Concurrent writes**
-- Timestamps + tombstones — deleted items leave tombstone
-- **Last Writer Wins (LWW)** — highest timestamp survives
-- **Multi-value register** — keep all versions, app resolves conflict
+- Timestamps + tombstones: deleted items leave a tombstone
+- **Last Writer Wins (LWW)**: highest timestamp survives
+- **Multi-value register**: keep all versions, app resolves conflict
 
 ---
 
@@ -202,20 +202,20 @@ Several nodes agree on one value. Decision is permanent once made.
 - **Split-brain:** two nodes both think they're leader → data corruption
 
 **Common algorithms**
-- **Paxos** — single-value consensus
-- **Multi-Paxos** — generalization to replicated log (TOB)
-- **Raft** — same power as Multi-Paxos, designed for understandability
-- **ZAB, Viewstamped Replication** — FIFO-TOB, used in ZooKeeper
+- **Paxos**: single-value consensus
+- **Multi-Paxos**: generalization to replicated log (TOB)
+- **Raft**: same power as Multi-Paxos, designed for understandability
+- **ZAB, Viewstamped Replication**: FIFO-TOB, used in ZooKeeper
 - System model: crash-recovery + partial synchrony. Impossible in async (FLP)
 
 ---
 
-## 6.2 Raft — Leader Election
+## 6.2 Raft: Leader Election
 
 **Node states**
-- **Follower** — default; waits for heartbeats
-- **Candidate** — didn't hear from leader, starts election
-- **Leader** — elected; handles all writes, replicates log
+- **Follower**: default; waits for heartbeats
+- **Candidate**: didn't hear from leader, starts election
+- **Leader**: elected; handles all writes, replicates log
 
 **Election flow**
 - Follower timeout → Candidate, increments term, requests votes
@@ -271,12 +271,12 @@ Linearizability is costly. Eventual consistency trades guarantees for perf.
 - Concurrent updates must have a merge rule
 
 **CAP Theorem**
-- Strongly consistent (linearizable) OR available during network partition — not both
+- Strongly consistent (linearizable) OR available during network partition, not both
 - Choose availability → must eventually reconcile diverged state
 
 ---
 
-## Summary: Consistency Models — what each problem needs
+## Summary: Consistency Models: what each problem needs
 
 | Problem | Wait for | Synchrony |
 |---|---|---|

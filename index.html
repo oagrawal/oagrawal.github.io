@@ -34,7 +34,7 @@
             <div>
                 <p class="v2-eyebrow">Portfolio · 2026</p>
                 <h1 class="v2-headline">I build things <em>end-to-end</em> and write about it.</h1>
-                <p class="v2-lede">CS at UT Austin. Researching inference systems with UTNS. Joining Anduril this summer. Trained GPT-2 from scratch on 4 A100s; writing about the stack as I learn it.</p>
+                <p class="v2-lede">CS at UT Austin. Researching inference systems with UTNS. Spent last summer shipping agent tooling at Anduril; joining Canyon Code this fall. Trained GPT-2 from scratch on 4 A100s; writing about the stack as I learn it.</p>
                 <div class="v2-hero-links">
                     <a class="mag v2-link-accent" href="#projects">See selected work →</a>
                     <a class="mag v2-link-muted" href="blog.html">Read the blog →</a>
@@ -48,28 +48,55 @@
         <div class="v2-now">
             <span class="v2-dot" aria-hidden="true"></span>
             <span class="v2-now-label">Now</span>
-            <span>Researching diffusion-model inference caching at UTNS.</span>
-            <span class="v2-now-loc">Austin · TX</span>
+            <span>Joining Canyon Code as an ML Systems Engineer (Fall 2026 Co-op); researching diffusion-model inference caching at UTNS.</span>
+            <span class="v2-now-loc">SF · Austin</span>
         </div>
 
         <section id="projects" class="v2-section">
             <div class="v2-section-head">
                 <h2>Selected work</h2>
-                <span class="v2-meta">2024 — 2026 · 13 projects</span>
+                <span class="v2-meta">2024–2026 · 15 projects</span>
             </div>
 
-            <a class="v2-work-row reveal" href="blog/GPT2.html">
+            <div class="v2-work-row reveal">
                 <span class="v2-index">01/</span>
                 <span class="v2-work-body">
-                    <span class="v2-work-title">Reproducing GPT-2 on 4× A100s</span>
-                    <span class="v2-work-blurb">Full reproduction of 124M GPT-2 from scratch — bfloat16, torch.compile, FlashAttention, DDP. Trained on FineWeb-Edu 10B; beats the reference eval score on HellaSwag.</span>
-                    <span class="v2-tags">PyTorch · Transformers · DDP · FlashAttention</span>
+                    <span class="v2-work-title">ACID: Adaptive Caching for Video Diffusion</span>
+                    <span class="v2-work-blurb">A training-free mechanism that switches feature-caching thresholds during denoising, keyed on the second derivative of the underlying method&rsquo;s drift signal. Up to 2.16× over the no-caching baseline and 38% over conservative fixed-threshold caching, across 3 video diffusion models and 3 caching methods, with negligible quality loss.</span>
+                    <span class="v2-tags">PyTorch · Video Diffusion · Inference</span>
+                    <span class="v2-work-links">
+                        <a class="mag" href="https://arxiv.org/abs/2607.12358" target="_blank" rel="noopener noreferrer">Read the paper on arXiv →</a>
+                    </span>
                 </span>
-                <span class="v2-thumb"><video src="images/gpt-2/recording_3ep.mp4" autoplay muted playsinline loop></video></span>
+                <span class="v2-thumb v2-thumb-paper"><img src="images/acid_paper_thumb.png" alt="ACID paper, first page" loading="lazy"></span>
+            </div>
+
+            <div class="v2-work-row reveal d1">
+                <span class="v2-index">02/</span>
+                <span class="v2-work-body">
+                    <span class="v2-work-title">Lattice Agent Skills</span>
+                    <span class="v2-work-blurb">Agent evaluation infrastructure for Anduril&rsquo;s Lattice APIs. The skills teach coding agents to integrate across languages, REST/gRPC protocols, and auth methods; an agent benchmark grades what they produce against live deployment state, and a CI feedback loop reruns it weekly to flag regressions as the APIs evolve.</span>
+                    <span class="v2-tags">Agent Benchmarking · Evaluation Infrastructure · Feedback Loops · CI</span>
+                    <span class="v2-work-links">
+                        <a class="mag" href="https://github.com/anduril/lattice-sdk-ai" target="_blank" rel="noopener noreferrer">GitHub →</a>
+                        <a class="mag" href="https://developer.anduril.com/guides/developer-tools/skills" target="_blank" rel="noopener noreferrer">Docs →</a>
+                    </span>
+                </span>
+                <span class="v2-thumb v2-thumb-shot"><img src="images/lattice_skills_docs_thumb.png" alt="Lattice SDK skills documentation" loading="lazy"></span>
+            </div>
+
+            <a class="v2-work-row reveal d2" href="blog.html">
+                <span class="v2-index">03/</span>
+                <span class="v2-work-body">
+                    <span class="v2-work-title">LLM Stack from First Principles</span>
+                    <span class="v2-work-blurb">Worked through Karpathy&rsquo;s Zero to Hero: autograd engine, MLP, batchnorm, WaveNet, char-level transformer, BPE, GPT-2. Wrote a technical blog covering each.</span>
+                    <span class="v2-tags">PyTorch · Neural Nets · Transformers</span>
+                </span>
+                <span class="v2-thumb v2-thumb-contain"><img src="images/nn.png" alt="LLM Stack from First Principles" loading="lazy"></span>
             </a>
 
-            <a class="v2-work-row reveal d1" href="https://github.com/oagrawal/Arbor_MCP" target="_blank" rel="noopener noreferrer">
-                <span class="v2-index">02/</span>
+            <a class="v2-work-row reveal d3" href="https://github.com/oagrawal/Arbor_MCP" target="_blank" rel="noopener noreferrer">
+                <span class="v2-index">04/</span>
                 <span class="v2-work-body">
                     <span class="v2-work-title">Arbor</span>
                     <span class="v2-work-blurb">A Git-like chat session manager for coding agents. Open-source MCP server + a modified mini-swe-agent for benchmarking.</span>
@@ -78,29 +105,28 @@
                 <span class="v2-thumb v2-thumb-contain"><img src="images/arbor.png" alt="Arbor" loading="lazy"></span>
             </a>
 
-            <a class="v2-work-row reveal d2" href="blog.html">
-                <span class="v2-index">03/</span>
-                <span class="v2-work-body">
-                    <span class="v2-work-title">LLM Stack from First Principles</span>
-                    <span class="v2-work-blurb">Worked through Karpathy's Zero to Hero — autograd engine, MLP, batchnorm, WaveNet, char-level transformer, BPE, GPT-2. Wrote a technical blog covering each.</span>
-                    <span class="v2-tags">PyTorch · Neural Nets · Transformers</span>
-                </span>
-                <span class="v2-thumb v2-thumb-contain"><img src="images/nn.png" alt="LLM Stack from First Principles" loading="lazy"></span>
-            </a>
-
-            <a class="v2-work-row reveal d3" href="https://github.com/oagrawal/Cornucopia" target="_blank" rel="noopener noreferrer">
-                <span class="v2-index">04/</span>
+            <a class="v2-work-row reveal d4" href="https://github.com/oagrawal/Cornucopia" target="_blank" rel="noopener noreferrer">
+                <span class="v2-index">05/</span>
                 <span class="v2-work-body">
                     <span class="v2-work-title">Cornucopia</span>
-                    <span class="v2-work-blurb">AI-powered fridge inventory tracker that reduces food waste and suggests recipes from CV-detected items. 1st place + Best Use of GenAI at IEEE UT's 2025 Techathon.</span>
+                    <span class="v2-work-blurb">AI-powered fridge inventory tracker that reduces food waste and suggests recipes from CV-detected items. 1st place + Best Use of GenAI at IEEE UT&rsquo;s 2025 Techathon.</span>
                     <span class="v2-tags">Python · Gemini · ESP32 · PostgreSQL</span>
                 </span>
                 <span class="v2-thumb"><img src="images/cornocopia.png" alt="Cornucopia" loading="lazy"></span>
             </a>
 
             <div id="more-projects" hidden>
+                <a class="v2-work-row" href="blog/GPT2.html">
+                    <span class="v2-index">06/</span>
+                    <span class="v2-work-body">
+                        <span class="v2-work-title">Reproducing GPT-2 on 4× A100s</span>
+                        <span class="v2-work-blurb">Full reproduction of 124M GPT-2 from scratch: bfloat16, torch.compile, FlashAttention, DDP. Trained on FineWeb-Edu 10B; beats the reference eval score on HellaSwag.</span>
+                        <span class="v2-tags">PyTorch · Transformers · DDP · FlashAttention</span>
+                    </span>
+                    <span class="v2-thumb"><video src="images/gpt-2/recording_3ep.mp4" autoplay muted playsinline loop></video></span>
+                </a>
                 <a class="v2-work-row" href="https://github.com/oagrawal/webserver/tree/main" target="_blank" rel="noopener noreferrer">
-                    <span class="v2-index">05/</span>
+                    <span class="v2-index">07/</span>
                     <span class="v2-work-body">
                         <span class="v2-work-title">Lock-Free Web Server</span>
                         <span class="v2-work-blurb">Multithreaded lock-free web server in Rust.</span>
@@ -109,7 +135,7 @@
                     <span class="v2-thumb"><img src="images/webserver.png" alt="Lock-Free Web Server" loading="lazy"></span>
                 </a>
                 <a class="v2-work-row" href="https://omagrawal.tech/Barnes-Hut/" target="_blank" rel="noopener noreferrer">
-                    <span class="v2-index">06/</span>
+                    <span class="v2-index">08/</span>
                     <span class="v2-work-body">
                         <span class="v2-work-title">Barnes-Hut N-Body</span>
                         <span class="v2-work-blurb">Efficient N-body simulation using the Barnes-Hut algorithm.</span>
@@ -118,7 +144,7 @@
                     <span class="v2-thumb"><img src="images/MPI.png" alt="Barnes-Hut N-Body" loading="lazy"></span>
                 </a>
                 <a class="v2-work-row" href="https://omagrawal.tech/Rust_2PC/" target="_blank" rel="noopener noreferrer">
-                    <span class="v2-index">07/</span>
+                    <span class="v2-index">09/</span>
                     <span class="v2-work-body">
                         <span class="v2-work-title">2-Phase Commit in Rust</span>
                         <span class="v2-work-blurb">A 2-phase commit protocol simulation in Rust.</span>
@@ -127,7 +153,7 @@
                     <span class="v2-thumb"><img src="images/2pc.png" alt="2-Phase Commit in Rust" loading="lazy"></span>
                 </a>
                 <a class="v2-work-row" href="https://omagrawal.tech/Kmeans_GPU/" target="_blank" rel="noopener noreferrer">
-                    <span class="v2-index">08/</span>
+                    <span class="v2-index">10/</span>
                     <span class="v2-work-body">
                         <span class="v2-work-title">K-means on GPU</span>
                         <span class="v2-work-blurb">GPU-accelerated K-means clustering algorithm.</span>
@@ -136,7 +162,7 @@
                     <span class="v2-thumb"><img src="images/kmeans.png" alt="K-means on GPU" loading="lazy"></span>
                 </a>
                 <a class="v2-work-row" href="https://omagrawal.tech/BST_equivalences/" target="_blank" rel="noopener noreferrer">
-                    <span class="v2-index">09/</span>
+                    <span class="v2-index">11/</span>
                     <span class="v2-work-body">
                         <span class="v2-work-title">BST Lightning</span>
                         <span class="v2-work-blurb">High-performance multithreaded algorithm for identifying equivalent binary search trees.</span>
@@ -145,25 +171,25 @@
                     <span class="v2-thumb"><img src="images/BST.png" alt="BST Lightning" loading="lazy"></span>
                 </a>
                 <a class="v2-work-row" href="https://github.com/oagrawal/ddp" target="_blank" rel="noopener noreferrer">
-                    <span class="v2-index">10/</span>
+                    <span class="v2-index">12/</span>
                     <span class="v2-work-body">
                         <span class="v2-work-title">DDP Training</span>
-                        <span class="v2-work-blurb">Distributed data-parallel training of VGG11 on CIFAR-10 with AWS SageMaker — scaling analysis of parallelism vs. gradient-sync overhead.</span>
+                        <span class="v2-work-blurb">Distributed data-parallel training of VGG11 on CIFAR-10 with AWS SageMaker, with a scaling analysis of parallelism vs. gradient-sync overhead.</span>
                         <span class="v2-tags">PyTorch · AWS SageMaker · NCCL</span>
                     </span>
                     <span class="v2-thumb"><img src="images/ddp.png" alt="DDP Training" loading="lazy"></span>
                 </a>
                 <a class="v2-work-row" href="https://github.com/oagrawal/lora" target="_blank" rel="noopener noreferrer">
-                    <span class="v2-index">11/</span>
+                    <span class="v2-index">13/</span>
                     <span class="v2-work-body">
                         <span class="v2-work-title">LoRA Fine-Tuning</span>
-                        <span class="v2-work-blurb">Parameter-efficient fine-tuning of TinyLlama with LoRA adapters in MLP layers — measured training latency vs. rank and module size.</span>
+                        <span class="v2-work-blurb">Parameter-efficient fine-tuning of TinyLlama with LoRA adapters in MLP layers, measuring training latency vs. rank and module size.</span>
                         <span class="v2-tags">PyTorch · PEFT · TRL</span>
                     </span>
                     <span class="v2-thumb"><img src="images/lora.png" alt="LoRA Fine-Tuning" loading="lazy"></span>
                 </a>
                 <a class="v2-work-row" href="https://github.com/oagrawal/awq" target="_blank" rel="noopener noreferrer">
-                    <span class="v2-index">12/</span>
+                    <span class="v2-index">14/</span>
                     <span class="v2-work-body">
                         <span class="v2-work-title">Activation-Aware Quantization</span>
                         <span class="v2-work-blurb">Quantized OPT-1.3B to 3 bits while protecting the top 1% of salient weights via hardware-friendly scaling.</span>
@@ -172,7 +198,7 @@
                     <span class="v2-thumb"><img src="images/awq.png" alt="Activation-Aware Quantization" loading="lazy"></span>
                 </a>
                 <a class="v2-work-row" href="https://github.com/oagrawal/Bhagavad-GPT" target="_blank" rel="noopener noreferrer">
-                    <span class="v2-index">13/</span>
+                    <span class="v2-index">15/</span>
                     <span class="v2-work-body">
                         <span class="v2-work-title">Bhagavad-GPT</span>
                         <span class="v2-work-blurb">A RAG chatbot grounded in the Bhagavad Gita, referencing an authoritative knowledge base.</span>
@@ -183,7 +209,7 @@
             </div>
 
             <div class="v2-work-footer">
-                <button class="mag" id="view-all" type="button">View all 13 projects →</button>
+                <button class="mag" id="view-all" type="button">View all 15 projects →</button>
             </div>
         </section>
 
@@ -222,53 +248,78 @@
         <section id="experience" class="v2-section v2-section-bordered">
             <h2 class="v2-h2">Experience</h2>
             <div class="v2-exp-row">
+                <span class="v2-meta">Fall 2026</span>
+                <div>
+                    <div class="v2-exp-head">
+                        <span class="v2-exp-org">Canyon Code</span>
+                        <span class="v2-exp-role">ML Systems Engineer Co-op</span>
+                        <span class="v2-pill">INCOMING</span>
+                    </div>
+                    <div class="v2-exp-bullet">Working on the agent dependency graph that batches and prioritizes model calls across multi-agent workflows.</div>
+                </div>
+            </div>
+            <div class="v2-exp-row">
                 <span class="v2-meta">Summer 2026</span>
                 <div>
                     <div class="v2-exp-head">
                         <span class="v2-exp-org">Anduril</span>
                         <span class="v2-exp-role">Software Engineering Intern</span>
-                        <span class="v2-pill">INCOMING</span>
                     </div>
+                    <div class="v2-exp-bullet">Shipped the official <a href="https://github.com/anduril/lattice-sdk-ai" target="_blank" rel="noopener noreferrer">Lattice Agent Skills</a> (<a href="https://developer.anduril.com/guides/developer-tools/skills" target="_blank" rel="noopener noreferrer">docs</a>), teaching coding agents to integrate against Anduril&rsquo;s Lattice APIs. Built the agent evaluation infrastructure behind them: an agent benchmark graded against live deployment state, and a CI feedback loop that reruns it weekly to flag regressions.</div>
                 </div>
             </div>
             <div class="v2-exp-row">
-                <span class="v2-meta">2025 — present</span>
+                <span class="v2-meta">2024–present</span>
                 <div>
                     <div class="v2-exp-head">
                         <span class="v2-exp-org">UT Networked Systems Research</span>
-                        <span class="v2-exp-role">Student Researcher</span>
+                        <span class="v2-exp-role">ML Researcher</span>
                     </div>
-                    <div class="v2-exp-bullet">Designing a caching mechanism to speed up inference for video-generation diffusion models, with postdoc Saurabh Agarwal and Prof. Aditya Akella.</div>
+                    <div class="v2-exp-bullet">Built <a href="https://arxiv.org/abs/2607.12358" target="_blank" rel="noopener noreferrer">ACID</a>, a training-free mechanism that switches feature-caching thresholds mid-denoising, giving up to 2.16× faster video-diffusion inference with negligible quality loss. With postdoc Saurabh Agarwal and Prof. Aditya Akella.</div>
                 </div>
             </div>
             <div class="v2-exp-row">
                 <span class="v2-meta">Summer 2025</span>
                 <div>
                     <div class="v2-exp-head">
-                        <span class="v2-exp-org">ForeFlight</span>
+                        <span class="v2-exp-org">Boeing &middot; ForeFlight</span>
                         <span class="v2-exp-role">Software Engineering Intern</span>
                     </div>
-                    <div class="v2-exp-bullet">Built a multithreaded Rust UDP client to unify networking across ~50 hardware devices, replacing disparate protocols with a single scalable solution.</div>
+                    <div class="v2-exp-bullet">Designed a <a href="https://www.foreflight.com/connect/spec/" target="_blank" rel="noopener noreferrer">unified networking protocol</a> standardizing communication across 50+ ForeFlight-compatible avionics devices, plus a multithreaded Rust UDP client to validate the spec before vendors built against it.</div>
                 </div>
             </div>
             <div class="v2-exp-row">
-                <span class="v2-meta">Summer 2024</span>
+                <span class="v2-meta">2023–2025</span>
                 <div>
                     <div class="v2-exp-head">
                         <span class="v2-exp-org">Federal Aviation Administration</span>
-                        <span class="v2-exp-role">Intern, Office of Senior Technical Experts</span>
+                        <span class="v2-exp-role">Software Engineering Intern</span>
                     </div>
-                    <div class="v2-exp-bullet">Built an algorithm over 50M ADS-B datapoints to detect aircraft GPS "jumps"; shipped a flight-track viewer in Kepler.gl + Streamlit.</div>
+                    <div class="v2-exp-bullet">Built a GPS-interference detection algorithm over 50M ADS-B datapoints, and a 3D statistical model localizing jamming/spoofing devices from 29M points in degraded-GPS scenarios. Presented findings to the FAA&rsquo;s Chief Scientific Technical Advisor for Satellite Navigation Systems.</div>
                 </div>
             </div>
             <div class="v2-exp-row">
-                <span class="v2-meta">2024</span>
+                <span class="v2-meta">2023–2024</span>
                 <div>
                     <div class="v2-exp-head">
                         <span class="v2-exp-org">UT Austin CS</span>
-                        <span class="v2-exp-role">Course Assistant — Discrete Mathematics</span>
+                        <span class="v2-exp-role">Course Assistant, Discrete Mathematics</span>
                     </div>
-                    <div class="v2-exp-bullet">Led discussion sections on prop logic, proof techniques, graph theory, asymptotics.</div>
+                    <div class="v2-exp-bullet">Taught discussion sections and led exam reviews for 150+ students; graded assignments and exams.</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="education" class="v2-section v2-section-bordered">
+            <h2 class="v2-h2">Education</h2>
+            <div class="v2-exp-row">
+                <span class="v2-meta">Expected 2027</span>
+                <div>
+                    <div class="v2-exp-head">
+                        <span class="v2-exp-org">The University of Texas at Austin</span>
+                        <span class="v2-exp-role">Integrated Master&rsquo;s, Computer Science</span>
+                    </div>
+                    <div class="v2-exp-bullet">B.S. + M.S. in Computer Science through UT&rsquo;s Integrated Master&rsquo;s Program.</div>
                 </div>
             </div>
         </section>
