@@ -33,7 +33,7 @@ const viewAll = document.getElementById('view-all');
 if (viewAll && moreProjects) {
     viewAll.addEventListener('click', () => {
         moreProjects.hidden = !moreProjects.hidden;
-        viewAll.textContent = moreProjects.hidden ? 'View all 15 projects →' : 'Show fewer →';
+        viewAll.textContent = moreProjects.hidden ? 'View all 16 projects →' : 'Show fewer →';
     });
 }
 
