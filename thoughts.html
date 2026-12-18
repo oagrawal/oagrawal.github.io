@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thoughts - Om Agrawal</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body class="v2">
+    <script>
+        // Set theme before first paint to avoid a flash
+        try {
+            var t = localStorage.getItem('v2-theme');
+            if (t === 'dark') document.body.dataset.theme = 'dark';
+        } catch (e) {}
+    </script>
+
+    <header class="v2-nav">
+        <nav class="v2-links">
+            <a href="index.html">home</a>
+            <a class="active" href="thoughts.html">thoughts</a>
+        </nav>
+        <button class="v2-theme" type="button" aria-label="Toggle dark mode">dark</button>
+    </header>
+
+    <main class="v2-page">
+        <ul class="v2-thoughts">
+            <li><a href="thoughts/gpt/index.html">GPT-2 from scratch</a></li>
+            <li><a href="thoughts/mla.html">Multi-head latent attention (MLA)</a></li>
+        </ul>
+    </main>
+
+    <script src="site.js"></script>
+</body>
+</html>

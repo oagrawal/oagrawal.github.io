@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GPT-2 from scratch - Om Agrawal</title>
+    <link rel="stylesheet" href="../../styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body class="v2">
+    <script>
+        // Set theme before first paint to avoid a flash
+        try {
+            var t = localStorage.getItem('v2-theme');
+            if (t === 'dark') document.body.dataset.theme = 'dark';
+        } catch (e) {}
+    </script>
+
+    <header class="v2-nav">
+        <nav class="v2-links">
+            <a href="../../index.html">home</a>
+            <a class="active" href="../../thoughts.html">thoughts</a>
+        </nav>
+        <button class="v2-theme" type="button" aria-label="Toggle dark mode">dark</button>
+    </header>
+
+    <main class="v2-page">
+        <h1 class="v2-page-title">GPT-2 from scratch</h1>
+        <p class="v2-page-intro">I&rsquo;ve been fascinated by the emergent capabilities that appear as we scale generative models. It surprised me that a simple objective like next-word prediction can produce something that behaves like a world model, and I wanted to understand exactly how that happens at the implementation level. So I worked through Andrej Karpathy&rsquo;s Zero to Hero series, coding each lecture rather than just watching, and documented my progress in this technical blog.</p>
+        <p class="v2-page-intro">The blog builds the language model stack from first principles: an autograd engine, a bigram character-level model, an MLP, batch normalization, a WaveNet-inspired model, a character-level transformer, a BPE tokenizer, and finally GPT-2 pretrained on 4 A100 GPUs.</p>
+
+        <div class="v2-post-list">
+            <a class="v2-post" href="gpt-2.html">
+                <span class="v2-meta">Mar 20, 2026</span>
+                <span>
+                    <span class="v2-post-title">Reproducing GPT-2 on 4 A100 GPUs</span>
+                    <span class="v2-post-blurb">Full reproduction of the 124M parameter GPT-2 from scratch: bfloat16, torch.compile, FlashAttention, gradient accumulation, DDP across 4 A100s. Trained on FineWeb-Edu 10B; beats the reference eval score on HellaSwag.</span>
+                </span>
+            </a>
+            <a class="v2-post" href="tokenization.html">
+                <span class="v2-meta">Feb 21, 2026</span>
+                <span>
+                    <span class="v2-post-title">Tokenization</span>
+                    <span class="v2-post-blurb">Understanding how tokenization works in LLMs: Byte Pair Encoding, GPT-2/TikToken patterns, special tokens, and why tokenization explains many LLM quirks.</span>
+                </span>
+            </a>
+            <a class="v2-post" href="building-gpt.html">
+                <span class="v2-meta">Feb 19, 2026</span>
+                <span>
+                    <span class="v2-post-title">Building GPT</span>
+                    <span class="v2-post-blurb">Building a character-level language model from scratch using transformers, starting from the simplest bigram model through self-attention, multi-head attention, feed forward networks, residual connections, and layer norm.</span>
+                </span>
+            </a>
+            <a class="v2-post" href="wavenet.html">
+                <span class="v2-meta">Aug 28, 2025</span>
+                <span>
+                    <span class="v2-post-title">Building a WaveNet-Inspired MLP Architecture</span>
+                    <span class="v2-post-blurb">A deep dive into building a WaveNet-inspired MLP architecture, exploring hierarchical structures and improvements to the model.</span>
+                </span>
+            </a>
+            <a class="v2-post" href="manual-backprop.html">
+                <span class="v2-meta">Aug 18, 2025</span>
+                <span>
+                    <span class="v2-post-title">Backprop on Tensors: Understanding PyTorch&rsquo;s Autograd Engine</span>
+                    <span class="v2-post-blurb">A deep dive into the inner workings of the backward pass in neural networks, implementing manual backpropagation at the tensor level to match PyTorch's autograd.</span>
+                </span>
+            </a>
+            <a class="v2-post" href="batchnorm.html">
+                <span class="v2-meta">Jul 22, 2025</span>
+                <span>
+                    <span class="v2-post-title">Batch Normalization Deep Dive</span>
+                    <span class="v2-post-blurb">A deep dive into Batch Normalization, a technique to stabilize and accelerate the training of deep neural networks.</span>
+                </span>
+            </a>
+            <a class="v2-post" href="mlp.html">
+                <span class="v2-meta">Jul 14, 2025</span>
+                <span>
+                    <span class="v2-post-title">MLP Language Model</span>
+                    <span class="v2-post-blurb">A character-level language model using a multi-layer perceptron to predict the next character in a sequence.</span>
+                </span>
+            </a>
+            <a class="v2-post" href="bigram.html">
+                <span class="v2-meta">Jul 4, 2025</span>
+                <span>
+                    <span class="v2-post-title">Bigram Character-Level Language Model</span>
+                    <span class="v2-post-blurb">An exploration of building a bigram character-level language model using both frequency counting and a neural network approach.</span>
+                </span>
+            </a>
+            <a class="v2-post" href="autograd.html">
+                <span class="v2-meta">Jul 3, 2025</span>
+                <span>
+                    <span class="v2-post-title">Autograd Engine Deep Dive</span>
+                    <span class="v2-post-blurb">A deep dive into building a simple autograd engine for neural networks, explaining automatic differentiation and backpropagation.</span>
+                </span>
+            </a>
+        </div>
+    </main>
+
+    <script src="../../site.js"></script>
+</body>
+</html>
